@@ -7,7 +7,7 @@
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-STORE = "/workspace/downloads/budget-store-v1.0.0"
+STORE = "/workspace/downloads/budget-store-v1.0.1"
 OUT = os.path.join(STORE, "feature-graphic-1024x500.png")
 ICON = os.path.join(STORE, "icon-512.png")
 SHOT = os.path.join(STORE, "screenshots", "01_calendar.png")

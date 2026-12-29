@@ -14,7 +14,7 @@ RES = os.path.join(ROOT, "app", "src", "main", "res")
 ADMOB_BANNER_UNIT_ID = "ca-app-pub-4656291081553950/1749942078"
 PRIVACY_URL = "https://jootaanim.github.io/simple-budget/privacy-policy.html"
 CONTACT_URL = "https://jootaanim.github.io/simple-budget/contact.html"
-VERSION_LABEL = "v1.0.0"
+VERSION_LABEL = "v1.0.1"
 
 LANGS = [
     ("values", 0),          # en (default)
@@ -235,7 +235,7 @@ k("settings_local_only", "No login, bank link, or SMS access. Your entries stay 
 k("settings_admob_notice", "Ads appear only as a bottom banner, never full-screen on open. AdMob (Google) may use device IDs to serve ads.", "광고는 하단 배너만 표시되고 앱을 열 때 전면광고는 없어요. AdMob(Google)이 광고 제공을 위해 기기 ID를 사용할 수 있어요.", "広告は下部バナーのみで、起動時の全画面広告はありません。AdMob（Google）が広告配信に端末IDを使う場合があります。", "廣告只顯示於底部橫幅，開啟應用程式時沒有全螢幕廣告。AdMob（Google）可能使用裝置 ID 放送廣告。",
   "Los anuncios solo aparecen en un banner inferior, nunca a pantalla completa al abrir. AdMob (Google) puede usar identificadores del dispositivo para mostrar anuncios.", "Os anúncios aparecem só em um banner inferior, nunca em tela cheia ao abrir. O AdMob (Google) pode usar IDs do dispositivo para exibir anúncios.", "Anzeigen erscheinen nur als unteres Banner, nie im Vollbild beim Öffnen. AdMob (Google) kann Geräte-IDs zur Anzeige nutzen.", "Les annonces s’affichent uniquement en bannière en bas, jamais en plein écran à l’ouverture. AdMob (Google) peut utiliser l’identifiant de l’appareil pour diffuser des annonces.", "Iklan hanya tampil sebagai banner bawah, tidak pernah layar penuh saat dibuka. AdMob (Google) dapat memakai ID perangkat untuk menayangkan iklan.", "Quảng cáo chỉ hiển thị dạng banner dưới cùng, không có quảng cáo toàn màn hình khi mở. AdMob (Google) có thể dùng ID thiết bị để phục vụ quảng cáo.")
 k("settings_version", "Version %1$s", "버전 %1$s", "バージョン %1$s", "版本 %1$s", "Versión %1$s", "Versão %1$s", "Version %1$s", "Version %1$s", "Versi %1$s", "Phiên bản %1$s")
-k("app_version_label", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0", "v1.0.0")
+k("app_version_label", *([VERSION_LABEL] * 10))
 
 k("contact_title", "Contact & app info", "문의하기 · 앱 정보", "お問い合わせ・アプリ情報", "聯絡我們・應用資訊",
   "Contacto e información", "Contato e informações", "Kontakt & App-Info", "Contact et infos", "Kontak & info aplikasi", "Liên hệ & thông tin")
@@ -258,35 +258,6 @@ k("btn_save", "Save", "저장", "保存", "儲存", "Guardar", "Salvar", "Speich
 k("btn_delete", "Delete", "삭제", "削除", "刪除", "Eliminar", "Excluir", "Löschen", "Supprimer", "Hapus", "Xóa")
 k("action_close", "Close", "닫기", "閉じる", "關閉", "Cerrar", "Fechar", "Schließen", "Fermer", "Tutup", "Đóng")
 k("back_desc", "Back", "뒤로", "戻る", "返回", "Atrás", "Voltar", "Zurück", "Retour", "Kembali", "Quay lại")
-
-# ───────────── 광고 제거 (remove_ads) ─────────────
-k("remove_ads_title", "Remove ads", "광고 제거", "広告を削除", "移除廣告", "Quitar anuncios", "Remover anúncios", "Werbung entfernen", "Supprimer les publicités", "Hapus iklan", "Xóa quảng cáo")
-k("remove_ads_sub", "One payment removes the bottom banner for good.", "한 번 결제하면 하단 배너가 영구히 사라져요.", "一度の購入で下部バナーが永久に消えます。", "付款一次，底部橫幅廣告永久消失。",
-  "Un solo pago quita el banner inferior para siempre.", "Um único pagamento remove o banner inferior para sempre.", "Eine Zahlung entfernt das untere Banner für immer.", "Un seul paiement supprime définitivement la bannière du bas.", "Sekali bayar, banner bawah hilang selamanya.", "Thanh toán một lần, banner dưới cùng biến mất vĩnh viễn.")
-k("remove_ads_button", "Remove ads · %1$s", "광고 제거 · %1$s", "広告を削除 · %1$s", "移除廣告 · %1$s", "Quitar anuncios · %1$s", "Remover anúncios · %1$s", "Werbung entfernen · %1$s", "Supprimer les publicités · %1$s", "Hapus iklan · %1$s", "Xóa quảng cáo · %1$s")
-k("remove_ads_done_badge", "Ads removed ✓", "광고 제거 완료 ✓", "広告削除済み ✓", "已移除廣告 ✓", "Anuncios quitados ✓", "Anúncios removidos ✓", "Werbung entfernt ✓", "Publicités supprimées ✓", "Iklan dihapus ✓", "Đã xóa quảng cáo ✓")
-k("remove_ads_done_sub", "You are using the app ad-free. Thank you!", "광고 없이 사용 중이에요. 감사합니다!", "広告なしで利用中です。ありがとうございます！", "正在無廣告使用中，謝謝您！",
-  "Estás usando la app sin anuncios. ¡Gracias!", "Você está usando o app sem anúncios. Obrigado!", "Sie nutzen die App werbefrei. Danke!", "Vous utilisez l’app sans publicité. Merci !", "Anda memakai aplikasi tanpa iklan. Terima kasih!", "Bạn đang dùng ứng dụng không quảng cáo. Cảm ơn!")
-k("remove_ads_restore", "Restore purchase", "구매 복원", "購入を復元", "恢復購買", "Restaurar compra", "Restaurar compra", "Kauf wiederherstellen", "Restaurer l’achat", "Pulihkan pembelian", "Khôi phục giao dịch")
-k("remove_ads_play_note", "Google Play payment · one-time (not a subscription) · restore after reinstalling", "Google Play 결제 · 1회성(구독 아님) · 재설치해도 구매 복원으로 되살릴 수 있어요", "Google Play 決済・1回限り（サブスクではありません）・再インストール後も復元可能", "Google Play 付款・一次性（非訂閱）・重新安裝後可透過恢復購買取回",
-  "Pago con Google Play · pago único (no es suscripción) · se restaura al reinstalar", "Pagamento pelo Google Play · único (não é assinatura) · restaure ao reinstalar", "Google Play Zahlung · einmalig (kein Abo) · nach Neuinstallation wiederherstellbar", "Paiement Google Play · unique (pas un abonnement) · restaurable après réinstallation", "Pembayaran Google Play · sekali (bukan langganan) · dipulihkan setelah pasang ulang", "Thanh toán Google Play · một lần (không phải đăng ký) · khôi phục được khi cài lại")
-k("remove_ads_status_connecting", "Connecting to Google Play…", "Play 결제에 연결하는 중…", "Google Play に接続中…", "正在連線 Google Play…", "Conectando con Google Play…", "Conectando ao Google Play…", "Verbindung zu Google Play…", "Connexion à Google Play…", "Menghubungkan ke Google Play…", "Đang kết nối Google Play…")
-k("remove_ads_status_connected", "Google Play ready", "Play 결제 연결됨", "Google Play に接続しました", "Google Play 已連線", "Google Play listo", "Google Play pronto", "Google Play bereit", "Google Play prêt", "Google Play siap", "Google Play sẵn sàng")
-k("remove_ads_status_unavailable", "Can’t reach Google Play right now. Please try again shortly.", "지금은 Play 결제에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "現在 Google Play に接続できません。しばらくしてからお試しください。", "目前無法連線 Google Play，請稍後再試。",
-  "No se puede conectar con Google Play ahora. Inténtalo de nuevo en un momento.", "Não é possível conectar ao Google Play agora. Tente novamente em instantes.", "Google Play ist gerade nicht erreichbar. Bitte später erneut versuchen.", "Impossible de joindre Google Play pour l’instant. Réessayez dans un instant.", "Tidak dapat terhubung ke Google Play. Coba lagi sebentar.", "Không thể kết nối Google Play lúc này. Vui lòng thử lại sau.")
-k("remove_ads_status_product_unavailable", "Can’t load the product right now. Please try again shortly.", "지금은 상품 정보를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.", "現在商品情報を取得できません。しばらくしてからお試しください。", "目前無法載入商品資訊，請稍後再試。",
-  "No se puede cargar el producto ahora. Inténtalo de nuevo en un momento.", "Não é possível carregar o produto agora. Tente novamente em instantes.", "Das Produkt kann gerade nicht geladen werden. Bitte später erneut versuchen.", "Impossible de charger le produit pour l’instant. Réessayez dans un instant.", "Tidak dapat memuat produk. Coba lagi sebentar.", "Không thể tải sản phẩm lúc này. Vui lòng thử lại sau.")
-k("remove_ads_status_purchasing", "Opening the payment screen…", "결제 화면을 여는 중…", "決済画面を開いています…", "正在開啟付款畫面…", "Abriendo la pantalla de pago…", "Abrindo a tela de pagamento…", "Zahlungsbildschirm wird geöffnet…", "Ouverture de l’écran de paiement…", "Membuka layar pembayaran…", "Đang mở màn hình thanh toán…")
-k("remove_ads_status_pending", "Waiting for payment approval. Ads disappear once approved.", "결제 승인을 기다리는 중이에요. 승인되면 광고가 사라져요.", "決済の承認待ちです。承認されると広告が消えます。", "正在等待付款核准，核准後廣告就會消失。",
-  "Esperando la aprobación del pago. Los anuncios desaparecerán cuando se apruebe.", "Aguardando aprovação do pagamento. Os anúncios somem quando aprovado.", "Warten auf Zahlungsfreigabe. Nach Freigabe verschwindet die Werbung.", "En attente de validation du paiement. Les publicités disparaîtront une fois validé.", "Menunggu persetujuan pembayaran. Iklan hilang setelah disetujui.", "Đang chờ phê duyệt thanh toán. Quảng cáo sẽ mất khi được duyệt.")
-k("remove_ads_status_purchased", "Ads removed. Thank you!", "광고를 제거했어요. 감사합니다!", "広告を削除しました。ありがとうございます！", "已移除廣告，謝謝您！", "Anuncios quitados. ¡Gracias!", "Anúncios removidos. Obrigado!", "Werbung entfernt. Danke!", "Publicités supprimées. Merci !", "Iklan dihapus. Terima kasih!", "Đã xóa quảng cáo. Cảm ơn!")
-k("remove_ads_status_restored", "Purchase restored. Ads are gone.", "구매 내역을 복원했어요. 광고가 사라졌어요.", "購入を復元しました。広告が消えました。", "已恢復購買，廣告已消失。", "Compra restaurada. Los anuncios desaparecieron.", "Compra restaurada. Os anúncios sumiram.", "Kauf wiederhergestellt. Die Werbung ist weg.", "Achat restauré. Les publicités ont disparu.", "Pembelian dipulihkan. Iklan hilang.", "Đã khôi phục giao dịch. Quảng cáo đã biến mất.")
-k("remove_ads_status_restore_empty", "No purchase to restore.", "복원할 구매 내역이 없어요.", "復元できる購入履歴がありません。", "沒有可恢復的購買紀錄。", "No hay compras para restaurar.", "Nenhuma compra para restaurar.", "Kein Kauf zum Wiederherstellen gefunden.", "Aucun achat à restaurer.", "Tidak ada pembelian untuk dipulihkan.", "Không có giao dịch nào để khôi phục.")
-k("remove_ads_status_canceled", "Payment canceled.", "결제를 취소했어요.", "決済をキャンセルしました。", "已取消付款。", "Pago cancelado.", "Pagamento cancelado.", "Zahlung abgebrochen.", "Paiement annulé.", "Pembayaran dibatalkan.", "Đã hủy thanh toán.")
-k("remove_ads_status_failed", "Could not finish the payment. Please try again shortly.", "결제를 완료하지 못했어요. 잠시 후 다시 시도해 주세요.", "決済を完了できませんでした。しばらくしてからお試しください。", "無法完成付款，請稍後再試。",
-  "No se pudo completar el pago. Inténtalo de nuevo en un momento.", "Não foi possível concluir o pagamento. Tente novamente em instantes.", "Die Zahlung konnte nicht abgeschlossen werden. Bitte später erneut versuchen.", "Impossible de finaliser le paiement. Réessayez dans un instant.", "Pembayaran tidak dapat diselesaikan. Coba lagi sebentar.", "Không thể hoàn tất thanh toán. Vui lòng thử lại sau.")
-k("remove_ads_status_already_owned", "You already own Remove ads. Loading your purchase…", "이미 광고 제거를 구매했어요. 구매 내역을 불러오는 중…", "すでに広告削除を購入済みです。購入履歴を読み込んでいます…", "您已購買移除廣告，正在載入購買紀錄…",
-  "Ya tienes Quitar anuncios. Cargando tu compra…", "Você já tem Remover anúncios. Carregando sua compra…", "Sie besitzen Werbung entfernen bereits. Kauf wird geladen…", "Vous possédez déjà Supprimer les publicités. Chargement de l’achat…", "Anda sudah membeli Hapus iklan. Memuat pembelian…", "Bạn đã mua Xóa quảng cáo. Đang tải giao dịch…")
 
 # ───────────── 기본 카테고리 이름 ─────────────
 k("cat_food", "Food", "식비", "食費", "餐飲", "Comida", "Alimentação", "Essen", "Alimentation", "Makan", "Ăn uống")

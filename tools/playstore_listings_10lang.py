@@ -3,7 +3,7 @@
 import json
 import os
 
-OUT_DIR = "/workspace/downloads/budget-store-v1.0.0"
+OUT_DIR = "/workspace/downloads/budget-store-v1.0.1"
 PRIVACY = "https://jootaanim.github.io/simple-budget/privacy-policy.html"
 CONTACT = "https://jootaanim.github.io/simple-budget/contact.html"
 LIMITS = {"title": 30, "short_description": 80, "full_description": 4000, "release_notes": 500}
@@ -72,7 +72,6 @@ add("ko-KR", "ko", "초간단가계부 - 가계부어플추천, 지출 기록",
 ■ 개인정보와 광고
 • 문자(SMS) 읽기·수신, 알림 접근, 연락처, 위치 권한을 요청하지 않습니다
 • 앱을 열 때 전면광고가 없고, 화면 하단의 Google AdMob 배너만 표시됩니다
-• 1회성 인앱 결제(구독 아님)로 광고를 제거할 수 있어요
 • 운영자: psdus · 문의: psdus0331@gmail.com · 개인정보처리방침: {privacy}""",
     "첫 출시: 3초 수기 입력, 가계부 달력, 즉시 검색, 무제한 반복 내역, 월 시작일 설정, 월 예산, 카테고리 통계, CSV 백업·복원, 10개 언어."),
 
@@ -97,7 +96,7 @@ Tap the amount keypad, pick a category in one tap, and you are done. Separate ex
 ■ Unlimited recurring entries, free
 • Rent, subscriptions or salary — add as many monthly rules as you like
 • They are recorded automatically on the day and never duplicated
-• No count limit, no upgrade needed
+• No count limit — free
 
 ■ Month start day, 1–28
 • Pick your payday as the start of the month — the period runs from that day to the day before next month
@@ -128,7 +127,6 @@ Tap the amount keypad, pick a category in one tap, and you are done. Separate ex
 ■ Privacy and ads
 • No SMS, notification access, contacts or location permissions
 • No full-screen ad on launch — only a bottom Google AdMob banner
-• Remove ads with a one-time purchase (not a subscription)
 • Operator: psdus · Contact: psdus0331@gmail.com · Privacy policy: {privacy}""",
     "First release: 3-second manual entry, calendar, instant search, unlimited recurring entries, month start day, monthly budget, category stats, CSV backup & restore, 10 languages."),
 
@@ -184,7 +182,6 @@ add("ja-JP", "ja", "シンプル家計簿 - 家計簿アプリ・支出記録",
 ■ プライバシーと広告
 • SMS・通知へのアクセス・連絡先・位置情報の権限は要求しません
 • 起動時の全画面広告はなく、下部のGoogle AdMobバナーのみ表示
-• 1回限りのアプリ内購入（サブスクではありません）で広告を削除
 • 運営者: psdus · お問い合わせ: psdus0331@gmail.com · プライバシーポリシー: {privacy}""",
     "初回リリース: 3秒の手入力、家計簿カレンダー、即時検索、無制限の繰り返し記録、月の開始日設定、月予算、カテゴリ統計、CSVバックアップ・復元、10言語対応。"),
 
@@ -240,7 +237,6 @@ add("zh-TW", "zh-TW", "簡易記帳本 - 記帳本推薦、支出記錄",
 ■ 隱私與廣告
 • 不要求簡訊、通知存取、聯絡人、位置權限
 • 開啟時沒有全螢幕廣告，只有下方 Google AdMob 橫幅
-• 可用一次性的應用程式內購買（非訂閱）移除廣告
 • 營運者: psdus · 聯絡: psdus0331@gmail.com · 隱私權政策: {privacy}""",
     "首次推出：3 秒手動記帳、記帳行事曆、即時搜尋、無限重複紀錄、每月起始日設定、每月預算、分類統計、CSV 備份與還原、10 種語言。"),
 
@@ -296,7 +292,6 @@ Toca el teclado del importe, elige una categoría con un toque y listo. Separa g
 ■ Privacidad y anuncios
 • No pide permisos de SMS, acceso a notificaciones, contactos ni ubicación
 • Sin anuncio a pantalla completa al abrir: solo un banner de Google AdMob abajo
-• Quita los anuncios con una compra única (no es suscripción)
 • Operador: psdus · Contacto: psdus0331@gmail.com · Política de privacidad: {privacy}""",
     "Primera versión: registro en 3 segundos, calendario, búsqueda instantánea, registros recurrentes ilimitados, día de inicio del mes, presupuesto mensual, estadísticas, copia CSV y 10 idiomas."),
 
@@ -352,7 +347,6 @@ Toque no teclado do valor, escolha uma categoria com um toque e pronto. Separe d
 ■ Privacidade e anúncios
 • Não pede permissão de SMS, acesso a notificações, contatos ou localização
 • Sem anúncio em tela cheia ao abrir: apenas um banner do Google AdMob embaixo
-• Remova os anúncios com uma compra única (não é assinatura)
 • Operador: psdus · Contato: psdus0331@gmail.com · Política de privacidade: {privacy}""",
     "Primeira versão: registro em 3 segundos, calendário, busca instantânea, registros recorrentes ilimitados, dia de início do mês, orçamento mensal, estatísticas, backup CSV e 10 idiomas."),
 
@@ -408,7 +402,6 @@ Betrag auf dem Ziffernfeld tippen, Kategorie mit einem Tipp wählen, fertig. Aus
 ■ Datenschutz und Werbung
 • Keine Berechtigung für SMS, Benachrichtigungszugriff, Kontakte oder Standort
 • Keine Vollbildwerbung beim Öffnen – nur ein Google AdMob Banner unten
-• Werbung mit einem einmaligen Kauf entfernen (kein Abo)
 • Betreiber: psdus · Kontakt: psdus0331@gmail.com · Datenschutz: {privacy}""",
     "Erste Version: 3-Sekunden-Eingabe, Kalender, Sofortsuche, unbegrenzt wiederkehrende Einträge, Monatsbeginn, Monatsbudget, Statistik, CSV-Backup und 10 Sprachen."),
 
@@ -464,7 +457,6 @@ Touchez le pavé numérique, choisissez une catégorie d'un geste, c'est tout. S
 ■ Confidentialité et publicités
 • Aucune permission SMS, accès aux notifications, contacts ou localisation
 • Pas de pub plein écran à l'ouverture : seule une bannière Google AdMob en bas
-• Supprimez les publicités par un achat unique (pas un abonnement)
 • Éditeur : psdus · Contact : psdus0331@gmail.com · Confidentialité : {privacy}""",
     "Première version : saisie en 3 secondes, calendrier, recherche instantanée, entrées récurrentes illimitées, début du mois, budget mensuel, statistiques, sauvegarde CSV et 10 langues."),
 
@@ -520,7 +512,6 @@ Ketuk papan angka, pilih kategori sekali ketuk, selesai. Pisahkan pengeluaran, p
 ■ Privasi dan iklan
 • Tidak meminta izin SMS, akses notifikasi, kontak, atau lokasi
 • Tidak ada iklan layar penuh saat dibuka: hanya banner Google AdMob di bawah
-• Hapus iklan dengan pembelian sekali (bukan langganan)
 • Operator: psdus · Kontak: psdus0331@gmail.com · Kebijakan privasi: {privacy}""",
     "Rilis pertama: input 3 detik, kalender, pencarian instan, catatan berulang tanpa batas, tanggal mulai bulan, anggaran bulanan, statistik, cadangan CSV, 10 bahasa."),
 
@@ -576,7 +567,6 @@ Bấm bàn phím số tiền, chọn danh mục bằng một chạm là xong. T�
 ■ Quyền riêng tư và quảng cáo
 • Không yêu cầu quyền SMS, truy cập thông báo, danh bạ hay vị trí
 • Không có quảng cáo toàn màn hình khi mở: chỉ banner Google AdMob ở dưới
-• Xóa quảng cáo bằng một lần mua (không phải đăng ký)
 • Nhà phát triển: psdus · Liên hệ: psdus0331@gmail.com · Chính sách quyền riêng tư: {privacy}""",
     "Bản đầu tiên: nhập trong 3 giây, lịch, tìm kiếm tức thì, ghi chép định kỳ không giới hạn, ngày bắt đầu tháng, ngân sách tháng, thống kê, sao lưu CSV, 10 ngôn ngữ."),
 
@@ -600,16 +590,16 @@ def main():
     doc = {
         "app": "초간단가계부 (Simple Budget Book)",
         "package": "com.jootaanim.budgetlog",
-        "version_name": "1.0.0",
-        "version_code": 1,
-        "generated_on": "2026-12-29",
+        "version_name": "1.0.1",
+        "version_code": 2,
+        "generated_on": "2026-12-30",
         "primary_language": "ko-KR",
         "privacy_policy_url": PRIVACY,
         "contact_page_url": CONTACT,
         "contact_email": "psdus0331@gmail.com",
         "category": "Finance",
         "content_rating_target": "3+",
-        "ads_declaration": "광고 포함 · 앱 내 구매(광고 제거 remove_ads ₩2,900, 1회성 비소모성)",
+        "ads_declaration": "광고 포함 · 무료 앱(앱 내 구매 없음)",
         "data_safety": "금액·메모·카테고리는 기기 내 저장(수집하지 않음). AdMob SDK: 기기 또는 기타 ID(광고) · 광고 ID: 예",
         "limits": LIMITS,
         "supported_locales": [x["locale"] for x in L],
@@ -618,9 +608,9 @@ def main():
     with open(os.path.join(OUT_DIR, "playstore_listings_10lang.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
 
-    md = ["# 초간단가계부 v1.0.0 — Play Store 등록 문구 (10개 언어)", ""]
-    md.append("- 패키지명: `com.jootaanim.budgetlog` · 버전 `1.0.0` (versionCode 1)")
-    md.append("- 카테고리: 금융(Finance) · 등급: 3세 이상 · 광고 포함 · 앱 내 구매(광고 제거 `remove_ads`, ₩2,900)")
+    md = ["# 초간단가계부 v1.0.1 — Play Store 등록 문구 (10개 언어)", ""]
+    md.append("- 패키지명: `com.jootaanim.budgetlog` · 버전 `1.0.1` (versionCode 2)")
+    md.append("- 카테고리: 금융(Finance) · 등급: 3세 이상 · 광고 포함 · 무료 앱(앱 내 구매 없음)")
     md.append(f"- 개인정보처리방침: {PRIVACY}")
     md.append(f"- 문의 페이지: {CONTACT}")
     md.append("- 문의: psdus0331@gmail.com")

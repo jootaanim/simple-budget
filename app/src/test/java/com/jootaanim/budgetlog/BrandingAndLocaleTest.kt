@@ -113,9 +113,9 @@ class BrandingAndLocaleTest {
         }
         val extras = listOf(
             File(srcRoot, "README.md"),
-            File("/workspace/downloads/budget-store-v1.0.0/playstore_listings_10lang.json"),
-            File("/workspace/downloads/budget-store-v1.0.0/playstore_listings_10lang.md"),
-            File("/workspace/downloads/budget-store-v1.0.0/NOTES.md"),
+            File("/workspace/downloads/budget-store-v1.0.1/playstore_listings_10lang.json"),
+            File("/workspace/downloads/budget-store-v1.0.1/playstore_listings_10lang.md"),
+            File("/workspace/downloads/budget-store-v1.0.1/NOTES.md"),
         )
         for (f in extras) {
             if (f.isFile && containsBanned(f.readText(Charsets.UTF_8))) hits.add(f.path)
@@ -162,20 +162,11 @@ class BrandingAndLocaleTest {
                 R.string.settings_clear_all, R.string.settings_language, R.string.settings_theme,
                 R.string.settings_contact, R.string.settings_privacy, R.string.settings_local_only,
                 R.string.settings_admob_notice, R.string.contact_title, R.string.contact_copy_email,
-                R.string.remove_ads_title, R.string.remove_ads_sub, R.string.remove_ads_button,
-                R.string.remove_ads_done_badge, R.string.remove_ads_done_sub, R.string.remove_ads_restore,
-                R.string.remove_ads_play_note, R.string.remove_ads_status_connecting,
-                R.string.remove_ads_status_connected, R.string.remove_ads_status_unavailable,
-                R.string.remove_ads_status_product_unavailable, R.string.remove_ads_status_purchasing,
-                R.string.remove_ads_status_pending, R.string.remove_ads_status_purchased,
-                R.string.remove_ads_status_restored, R.string.remove_ads_status_restore_empty,
-                R.string.remove_ads_status_canceled, R.string.remove_ads_status_failed,
-                R.string.remove_ads_status_already_owned,
                 R.string.cat_food, R.string.cat_salary, R.string.cat_other, R.string.cat_income_other,
             )) {
                 assertTrue("non-blank $tag $id", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.0", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
             if (tag != "en" && tag != "fr") { // 프랑스어 Calendrier 등은 영어와 철자가 다르지만 some 탭은 비슷할 수 있어 핵심만 확인
                 assertFalse("tab_calendar translated $tag", c.getString(R.string.tab_calendar) == "Calendar")
                 assertFalse("tab_add translated $tag", c.getString(R.string.tab_add) == "Add")

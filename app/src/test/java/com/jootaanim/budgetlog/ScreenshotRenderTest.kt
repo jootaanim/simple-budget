@@ -8,9 +8,6 @@ import android.os.Looper
 import android.view.View
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
-import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.Purchase
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -27,9 +24,9 @@ import java.io.FileOutputStream
 import java.time.LocalDate
 
 /**
- * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 5장을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/budget-store-v1.0.0/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
- *  01_calendar.png · 02_input.png · 03_stats.png · 04_settings_remove_ads.png · 05_ad_removed.png
+ * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 4장을 실제로 렌더해 PNG 로 저장한다.
+ * 저장 위치: downloads/budget-store-v1.0.1/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
+ *  01_calendar.png · 02_input.png · 03_stats.png · 04_settings.png
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -43,7 +40,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/budget-store-v1.0.0/screenshots")
+                File("/workspace/downloads/budget-store-v1.0.1/screenshots")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
@@ -58,13 +55,11 @@ class ScreenshotRenderTest {
         ctx.getSharedPreferences(BudgetStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear()
             .putString(BudgetStore.KEY_LANGUAGE, "ko")
             .commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     @After
     fun tearDown() {
         ctx.getSharedPreferences(BudgetStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     private fun idle(rounds: Int = 3) {
@@ -183,26 +178,14 @@ class ScreenshotRenderTest {
         assertTrue(find(act.window.decorView, "stats_donut") != null)
         assertTrue(find(act.window.decorView, "stats_bar_chart") != null)
 
-        // 04 설정 — 광고 제거 카드 (구매 전 · Play 연결 가격 ₩2,900)
+        // 04 설정 — 예산·반복 내역·카테고리·데이터·표시·앱 정보 (광고 전용, 광고 제거 카드 없음)
         find(act.window.decorView, "tab_settings")!!.performClick()
         idle()
         layoutFull(act)
-        act.billing.simulateConnectedForTest("₩2,900")
-        idle()
         val settings = captureBase(act)
-        save(settings, "04_settings_remove_ads.png")
-        assertTrue(find(act.window.decorView, "remove_ads_card") != null)
-
-        // 05 구매 완료 — '광고 제거 완료 ✓' 배지 + 가격 버튼 숨김 + 배너 슬롯 GONE
-        val json = "{\"orderId\":\"GPA.0000-0000-0000-00000\",\"packageName\":\"com.jootaanim.budgetlog\"," +
-            "\"productId\":\"remove_ads\",\"purchaseTime\":1767000000000,\"purchaseState\":0," +
-            "\"purchaseToken\":\"tok-screenshot\",\"acknowledged\":false,\"quantity\":1}"
-        val purchase = Purchase(json, "test-signature")
-        val result = BillingResult.newBuilder().setResponseCode(BillingClient.BillingResponseCode.OK).build()
-        act.billing.simulatePurchasesUpdatedForTest(result, listOf(purchase))
-        idle()
-        val removed = captureBase(act)
-        save(removed, "05_ad_removed.png")
+        save(settings, "04_settings.png")
+        assertTrue(find(act.window.decorView, "row_budget") != null)
+        assertTrue(find(act.window.decorView, "remove_ads_card") == null)
         assertEquals(View.GONE, act.bannerSlot.visibility)
         act.finish()
     }

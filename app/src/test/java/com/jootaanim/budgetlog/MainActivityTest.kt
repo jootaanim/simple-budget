@@ -45,13 +45,11 @@ class MainActivityTest {
     @Before
     fun setUp() {
         ctx.getSharedPreferences(BudgetStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     @After
     fun tearDown() {
         ctx.getSharedPreferences(BudgetStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         try {
             ShadowDialog.getLatestDialog()?.dismiss()
         } catch (_: Throwable) {
@@ -541,7 +539,7 @@ class MainActivityTest {
     fun settings_showsRows_andBudgetAndMonthStartDialogsPersist() {
         val act = launch()
         click(act.window.decorView, "tab_settings")
-        assertNotNull(find(act.window.decorView, "remove_ads_card"))
+        assertNull("광고 제거 카드 없음(광고 전용)", find(act.window.decorView, "remove_ads_card"))
         assertNotNull(find(act.window.decorView, "row_budget"))
         assertEquals("설정 안 함", textOf(act, "row_budget_value"))
         assertEquals("1일", textOf(act, "row_month_start_value"))
