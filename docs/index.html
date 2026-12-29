@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단가계부 — 3초 만에 적는 가계부, 가계부 달력·지출 기록</title>
+<meta name="description" content="초간단가계부: 문자·알림 권한 없이 3초 수기 입력으로 지출을 기록하는 간단 가계부. 가계부 달력, 일별·월별 내역, 즉시 검색, 무제한 반복 내역, 월 시작일 설정, 월 예산, 카테고리 통계, CSV 백업까지 무료. 앱을 열 때 전면광고 없이 하단 배너만, 기록은 기기 안에만 저장됩니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --brand:#3182F6; --brand-deep:#1B64DA; --brand-soft:#E8F3FF; --mint:#12B886; --mint-soft:#D7F7E3; --amber:#9A6200; --amber-soft:#FFF2D6; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.04); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(49,130,246,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:600px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#4E5968; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.brand { background:var(--brand-soft); color:var(--brand-deep); }
+  .badge.mint { background:var(--mint-soft); color:#0B7A55; }
+  .badge.amber { background:var(--amber-soft); color:var(--amber); }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px 22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card .emoji { font-size:24px; }
+  .card h3 { font-size:17px; margin:10px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .links a { display:inline-block; background:var(--brand); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  .links a.ghost { background:var(--brand-soft); color:var(--brand-deep); }
+  ul.plain { margin:8px 0 0; padding-left:20px; color:var(--sub); font-size:14px; }
+  ul.plain li { margin:4px 0; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단가계부 아이콘"> 초간단가계부</div>
+    <a href="privacy-policy.html">개인정보처리방침</a>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단가계부 앱 아이콘">
+    <h1>초간단가계부</h1>
+    <p>문자·알림 권한 없이 <strong>3초 수기 입력</strong>으로 지출을 기록하는 간단 가계부. 가계부 달력으로 한 달을 한눈에 보고, 반복 내역·월 시작일·검색·CSV 백업까지 모두 무료로 써요.</p>
+    <div class="badges">
+      <span class="badge brand">3초 수기 입력</span>
+      <span class="badge mint">전면광고 없음 · 하단 배너만</span>
+      <span class="badge amber">SMS · 알림 권한 0건</span>
+      <span class="badge">로그인 없음 · 기기 내 저장</span>
+      <span class="badge">10개 언어</span>
+    </div>
+    <div class="links" style="justify-content:center">
+      <a href="contact.html">문의하기</a>
+      <a class="ghost" href="privacy-policy.html">개인정보처리방침</a>
+    </div>
+  </section>
+
+  <h2>이런 분께 맞아요</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">⚡</div>
+      <h3>3초 수기 입력</h3>
+      <p>금액 숫자 패드를 누르고 카테고리를 1탭 선택하면 끝. 지출·수입·이체를 구분하고 메모는 선택이에요. 날짜는 오늘로 기본 설정됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🗓️</div>
+      <h3>가계부 달력</h3>
+      <p>월 달력에 날짜별 지출 금액이 바로 보이고, 날짜를 누르면 그날의 내역이 펼쳐져요. 내역 탭에서 한 달·전체 내역을 검색할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔁</div>
+      <h3>반복 내역 무제한 무료</h3>
+      <p>월세·구독·급여처럼 매달 같은 날 나가는 돈을 몇 개든 등록해 두면 그날이 지날 때 자동으로 기록돼요. 개수 제한이 없어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📅</div>
+      <h3>월 시작일 1~28일 자유 설정</h3>
+      <p>급여일을 월 시작일로 정하면 그 날부터 다음 달 그 전날까지를 한 달로 계산해요. 월 시작일 변경도 무료예요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎯</div>
+      <h3>월 예산 · 남은 예산</h3>
+      <p>월 예산을 정하면 남은 예산과 사용률을 진행 바로 보여 줘요. 예산을 넘겼을 때는 초과 금액을 알려 줘요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>카테고리 통계</h3>
+      <p>카테고리별 지출을 도넛 차트와 목록으로, 최근 6개월 지출을 막대 차트로 보여 줘요. 광고를 보지 않아도 바로 열려요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💾</div>
+      <h3>CSV 백업 · 복원 무료</h3>
+      <p>내역을 CSV 파일로 내보내고 다시 가져올 수 있어요. 모든 내역은 기기 안에만 저장되고, 로그인·은행 연동이 없어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🏷️</div>
+      <h3>내 마음대로 카테고리</h3>
+      <p>기본 카테고리 16개(지출 11·수입 5)에 나만의 카테고리를 이름과 색으로 추가할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌙</div>
+      <h3>다크 모드 · 10개 언어</h3>
+      <p>라이트·다크 테마를 지원하고 한국어·영어·일본어·중국어(번체)·스페인어·포르투갈어·독일어·프랑스어·인도네시아어·베트남어로 쓸 수 있어요.</p>
+    </div>
+  </div>
+
+  <h2>초간단가계부가 지키는 것</h2>
+  <div class="notice">
+    <strong>문자·알림 접근 권한을 요청하지 않습니다.</strong> 은행 앱·카드 문자를 읽어 자동으로 입력하는 기능은 넣지 않았어요. 직접 적은 내역만 정확하게 남습니다.<br><br>
+    <strong>앱을 열 때 전면광고가 없습니다.</strong> 광고는 화면 하단의 Google AdMob 배너만 표시되고, 한 번 결제(1회성, 구독 아님)로 광고를 제거할 수 있어요.<br><br>
+    <strong>기록은 이 기기에만 있습니다.</strong> 회원가입, 로그인, 계좌 연동이 없으며 내역·카테고리·설정은 기기 내부 저장소에만 보관됩니다. 앱을 삭제하면 함께 지워지므로 CSV 내보내기로 백업해 두세요.
+    <ul class="plain">
+      <li>이 앱은 지출·수입을 기록하고 관리하는 도구이며, 투자·대출·금융 상품을 권유하거나 자문하지 않습니다.</li>
+      <li>결제·환불은 Google Play 정책을 따릅니다. 문의: psdus0331@gmail.com</li>
+    </ul>
+  </div>
+
+  <footer>© 2026 초간단가계부 · <a href="contact.html">문의하기</a> · <a href="privacy-policy.html">개인정보처리방침</a></footer>
+</div>
+</body>
+</html>

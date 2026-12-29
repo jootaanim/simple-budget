@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- AdMob 광고 로드용 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 13+ 광고 ID(AD_ID) 사용 선언 — AdMob SDK가 사용한다. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+    <!-- 문자(READ_SMS/RECEIVE_SMS)·알림 접근·연락처·위치 권한은 요청하지 않는다.
+         가계부 내역은 로그인 없이 기기 안에만 저장된다. -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.BudgetLog">
+
+        <!-- Google AdMob 앱 ID (초간단가계부). build.gradle.kts 의 manifestPlaceholders 로 주입된다.
+             릴리스: 실제 앱 ID / 디버그: Google 공식 테스트 앱 ID -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
