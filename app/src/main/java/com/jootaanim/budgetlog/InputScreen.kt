@@ -299,6 +299,38 @@ internal fun MainActivity.switchInputType(type: TxType) {
 }
 
 internal fun MainActivity.buildCategoryChips(): View {
+    val wrapper = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        tag = "input_categories_wrapper"
+    }
+    // ── 카테고리 머리줄: 라벨 + 편집 · + 추가
+    val head = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        tag = "input_category_header"
+    }
+    head.addView(
+        styledText(getString(R.string.input_category), 13f, col(R.color.text_secondary), bold = true),
+        LinearLayout.LayoutParams(0, WRAP, 1f)
+    )
+    val editBtn = pillButton(
+        getString(R.string.input_category_manage), col(R.color.text_secondary), col(R.color.fill),
+        tag = "input_category_manage", heightDp = 26f, radiusDp = 13f, sizeSp = 11.5f, hPadDp = 10f,
+    )
+    editBtn.setOnClickListener {
+        catEditId = null
+        catFormReturn = "input"
+        openSub("categories")
+    }
+    head.addView(editBtn, LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(4f) })
+    val addBtn = pillButton(
+        getString(R.string.input_category_add), col(R.color.brand_deep), col(R.color.brand_soft),
+        tag = "input_category_add", heightDp = 26f, radiusDp = 13f, sizeSp = 11.5f, hPadDp = 10f,
+    )
+    addBtn.setOnClickListener { openCategoryFormForInput() }
+    head.addView(addBtn)
+    wrapper.addView(head, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(4f) })
+
     val scroller = HorizontalScrollView(this).apply {
         isHorizontalScrollBarEnabled = false
         tag = "input_categories_scroll"
@@ -334,7 +366,18 @@ internal fun MainActivity.buildCategoryChips(): View {
         }
         flow.addView(chip, LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(6f) })
     }
-    return scroller
+    wrapper.addView(scroller, LinearLayout.LayoutParams(MATCH, WRAP))
+    return wrapper
+}
+
+/** 입력 화면의 `+ 추가` — 지금 고른 유형(지출/수입)으로 새 카테고리 폼을 연다. */
+internal fun MainActivity.openCategoryFormForInput() {
+    catEditId = null
+    catFormType = if (inputType == TxType.INCOME) TxType.INCOME else TxType.EXPENSE
+    catFormColor = 0
+    catFormName = ""
+    catFormReturn = "input"
+    openSub("category_new")
 }
 
 internal fun MainActivity.onKeypad(key: String) {

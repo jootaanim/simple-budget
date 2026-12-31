@@ -108,6 +108,12 @@
     <string name="settings_category_delete_msg">要刪除這個分類嗎？既有紀錄會顯示為「其他」。</string>
     <string name="settings_category_deleted">已刪除分類</string>
     <string name="settings_category_builtin">基本</string>
+    <string name="settings_category_edit">編輯分類</string>
+    <string name="settings_category_edited">已更新分類</string>
+    <string name="settings_category_duplicate">已有相同名稱的分類</string>
+    <string name="settings_category_builtin_note">基本分類可以更改名稱與顏色，但無法刪除。</string>
+    <string name="input_category_manage">編輯</string>
+    <string name="input_category_add">＋新增</string>
     <string name="settings_section_data">資料</string>
     <string name="settings_export_csv">匯出 CSV</string>
     <string name="settings_export_csv_desc">將紀錄存成 CSV 檔案</string>
@@ -137,7 +143,7 @@
     <string name="settings_local_only">無需登入、銀行連結或簡訊權限，紀錄只儲存在本機。</string>
     <string name="settings_admob_notice">廣告只顯示於底部橫幅，開啟應用程式時沒有全螢幕廣告。AdMob（Google）可能使用裝置 ID 放送廣告。</string>
     <string name="settings_version">版本 %1$s</string>
-    <string name="app_version_label">v1.0.1</string>
+    <string name="app_version_label">v1.0.2</string>
     <string name="contact_title">聯絡我們・應用資訊</string>
     <string name="contact_operator_label">營運者</string>
     <string name="contact_operator_value">psdus</string>

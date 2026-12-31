@@ -3,7 +3,7 @@
 import json
 import os
 
-OUT_DIR = "/workspace/downloads/budget-store-v1.0.1"
+OUT_DIR = "/workspace/downloads/budget-store-v1.0.2"
 PRIVACY = "https://jootaanim.github.io/simple-budget/privacy-policy.html"
 CONTACT = "https://jootaanim.github.io/simple-budget/contact.html"
 LIMITS = {"title": 30, "short_description": 80, "full_description": 4000, "release_notes": 500}
@@ -61,8 +61,8 @@ add("ko-KR", "ko", "초간단가계부 - 가계부어플추천, 지출 기록",
 • 내역·카테고리·반복 내역·예산은 기기 안에만 저장 — 로그인과 은행 연동이 없습니다
 
 ■ 내 마음대로 카테고리
-• 기본 카테고리 16개(지출 11 · 수입 5)
-• 이름과 색을 골라 나만의 카테고리 추가
+• 기본 카테고리 16개(지출 11 · 수입 5) — 이름 바꾸기 가능
+• 지출·수입 각각 새 항목을 이름·색을 골라 추가, 직접 만든 항목은 삭제
 
 ■ 편의 기능
 • 라이트 · 다크 · 시스템 테마
@@ -73,7 +73,7 @@ add("ko-KR", "ko", "초간단가계부 - 가계부어플추천, 지출 기록",
 • 문자(SMS) 읽기·수신, 알림 접근, 연락처, 위치 권한을 요청하지 않습니다
 • 앱을 열 때 전면광고가 없고, 화면 하단의 Google AdMob 배너만 표시됩니다
 • 운영자: psdus · 문의: psdus0331@gmail.com · 개인정보처리방침: {privacy}""",
-    "첫 출시: 3초 수기 입력, 가계부 달력, 즉시 검색, 무제한 반복 내역, 월 시작일 설정, 월 예산, 카테고리 통계, CSV 백업·복원, 10개 언어."),
+    "v1.0.2: 수입·지출 항목 이름 바꾸기, 새 항목 추가, 직접 만든 항목 삭제 — 입력 화면의 편집·+ 추가 버튼에서 바로."),
 
 add("en-US", "en", "Simple Budget Book - Expense",
     "Log spending in 3 seconds: calendar, budget, stats, CSV — free, no login.",
@@ -116,8 +116,8 @@ Tap the amount keypad, pick a category in one tap, and you are done. Separate ex
 • Entries, categories, recurring rules and budget stay on this device only — no login, no bank link
 
 ■ Your own categories
-• 16 basic categories (11 expense, 5 income)
-• Add custom categories with a name and color
+• 16 basic categories (11 expense, 5 income) — rename any of them
+• Add new items for income and expense with a name and color; delete your own
 
 ■ More
 • Light, dark and system theme
@@ -128,7 +128,7 @@ Tap the amount keypad, pick a category in one tap, and you are done. Separate ex
 • No SMS, notification access, contacts or location permissions
 • No full-screen ad on launch — only a bottom Google AdMob banner
 • Operator: psdus · Contact: psdus0331@gmail.com · Privacy policy: {privacy}""",
-    "First release: 3-second manual entry, calendar, instant search, unlimited recurring entries, month start day, monthly budget, category stats, CSV backup & restore, 10 languages."),
+    "v1.0.2: rename income and expense items, add new items, and delete your own — right from Edit / + Add on the entry screen."),
 
 add("ja-JP", "ja", "シンプル家計簿 - 家計簿アプリ・支出記録",
     "3秒で記録。カレンダー・検索・繰り返し記録・予算・統計・CSVまで無料。ログイン不要。",
@@ -590,9 +590,9 @@ def main():
     doc = {
         "app": "초간단가계부 (Simple Budget Book)",
         "package": "com.jootaanim.budgetlog",
-        "version_name": "1.0.1",
-        "version_code": 2,
-        "generated_on": "2026-12-30",
+        "version_name": "1.0.2",
+        "version_code": 3,
+        "generated_on": "2026-12-31",
         "primary_language": "ko-KR",
         "privacy_policy_url": PRIVACY,
         "contact_page_url": CONTACT,
@@ -608,8 +608,8 @@ def main():
     with open(os.path.join(OUT_DIR, "playstore_listings_10lang.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
 
-    md = ["# 초간단가계부 v1.0.1 — Play Store 등록 문구 (10개 언어)", ""]
-    md.append("- 패키지명: `com.jootaanim.budgetlog` · 버전 `1.0.1` (versionCode 2)")
+    md = ["# 초간단가계부 v1.0.2 — Play Store 등록 문구 (10개 언어)", ""]
+    md.append("- 패키지명: `com.jootaanim.budgetlog` · 버전 `1.0.2` (versionCode 3)")
     md.append("- 카테고리: 금융(Finance) · 등급: 3세 이상 · 광고 포함 · 무료 앱(앱 내 구매 없음)")
     md.append(f"- 개인정보처리방침: {PRIVACY}")
     md.append(f"- 문의 페이지: {CONTACT}")

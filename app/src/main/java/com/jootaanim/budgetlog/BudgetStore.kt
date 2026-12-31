@@ -146,6 +146,9 @@ class BudgetStore(context: Context) {
 
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+    // 기본 카테고리 이름(리소스)을 읽을 때는 앱 언어로 감싼 원래 context 를 쓴다.
+    private val labelContext: Context = context
+
     val transactions = ArrayList<Transaction>()
     val categories = ArrayList<Category>()
     val recurring = ArrayList<Recurring>()
@@ -239,6 +242,30 @@ class BudgetStore(context: Context) {
     fun categoriesOf(type: TxType): List<Category> =
         if (type == TxType.TRANSFER) categories.filter { it.type == TxType.EXPENSE } else categories.filter { it.type == type }
 
+    /**
+     * 화면에 보여 줄 카테고리 이름 — 직접 바꾼 이름(name)이 있으면 그것,
+     * 없으면 기본 카테고리는 10개 언어 리소스 이름, 사용자 카테고리는 저장한 이름.
+     */
+    fun displayName(c: Category?): String {
+        if (c == null) return ""
+        if (c.name.isNotBlank()) return c.name
+        val key = c.builtInKey ?: return c.name
+        return labelContext.getString(Defaults.builtInRes(key))
+    }
+
+    /** 기본 카테고리의 현지화된 원래 이름 — 이름을 되돌았을 때 name 덮어쓰기를 비우는 데 쓴다. */
+    fun defaultDisplayName(c: Category): String =
+        c.builtInKey?.let { labelContext.getString(Defaults.builtInRes(it)) } ?: ""
+
+    /** 같은 유형 안에서 이름이 겹치는 카테고리(대소문자·앞뒤 공백 무시). exceptId 는 자기 자신 제외. */
+    fun findCategoryByName(name: String, type: TxType, exceptId: String? = null): Category? {
+        val target = name.trim()
+        if (target.isEmpty()) return null
+        return categories.firstOrNull {
+            it.id != exceptId && it.type == type && displayName(it).trim().equals(target, ignoreCase = true)
+        }
+    }
+
     fun addCategory(name: String, type: TxType, colorIndex: Int): Category {
         val c = Category(
             id = "c_" + UUID.randomUUID().toString().replace("-", "").take(10),
@@ -249,6 +276,41 @@ class BudgetStore(context: Context) {
         categories.add(c)
         saveCategories()
         return c
+    }
+
+    /** 빈 이름·중복 이름을 막고 새 카테고리를 추가한다. 거절되면 null. */
+    fun addCategoryChecked(name: String, type: TxType, colorIndex: Int): Category? {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return null
+        if (findCategoryByName(trimmed, type) != null) return null
+        return addCategory(trimmed, type, colorIndex)
+    }
+
+    /**
+     * 기존 카테고리 이름 바꾸기 — 기본 카테고리도 이름을 바꿀 수 있고,
+     * 내역·반복 내역은 ID 로 이어져 있어 바뀐 이름으로 그대로 표시된다.
+     * 빈 이름·같은 유형의 다른 카테고리와 겹치는 이름은 거절(false).
+     */
+    fun renameCategory(id: String, newName: String): Boolean {
+        val idx = categories.indexOfFirst { it.id == id }
+        if (idx < 0) return false
+        val c = categories[idx]
+        val trimmed = newName.trim()
+        if (trimmed.isEmpty()) return false
+        if (findCategoryByName(trimmed, c.type, exceptId = id) != null) return false
+        // 기본 카테고리를 원래 이름으로 되돌리면 덮어쓰기를 비워 기기 언어를 다시 따라가게 한다.
+        val stored = if (c.builtInKey != null && trimmed.equals(defaultDisplayName(c), ignoreCase = true)) "" else trimmed
+        categories[idx] = c.copy(name = stored)
+        saveCategories()
+        return true
+    }
+
+    fun setCategoryColor(id: String, colorIndex: Int): Boolean {
+        val idx = categories.indexOfFirst { it.id == id }
+        if (idx < 0) return false
+        categories[idx] = categories[idx].copy(colorIndex = Math.floorMod(colorIndex, 10))
+        saveCategories()
+        return true
     }
 
     /** 사용자 카테고리 삭제 — 그 카테고리의 내역·반복은 '기타'로 옮긴다. 기본 카테고리는 지우지 않는다. */
@@ -631,7 +693,11 @@ class BudgetStore(context: Context) {
         if (type == TxType.TRANSFER) return ""
         val pool = categoriesOf(type)
         if (name.isNotBlank()) {
-            val found = pool.firstOrNull { nameOf(it).trim().equals(name, ignoreCase = true) || it.name.trim().equals(name, ignoreCase = true) }
+            val found = pool.firstOrNull {
+                nameOf(it).trim().equals(name, ignoreCase = true) ||
+                    it.name.trim().equals(name, ignoreCase = true) ||
+                    displayName(it).trim().equals(name, ignoreCase = true)
+            }
             if (found != null) return found.id
             val created = addCategory(name, type, pool.size)
             return created.id

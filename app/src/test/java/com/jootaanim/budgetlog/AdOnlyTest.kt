@@ -27,7 +27,7 @@ import java.util.Locale
 import java.util.zip.ZipFile
 
 /**
- * 광고 전용 빌드(v1.0.1, versionCode 2) 검증 — 인앱 결제 흔적 0건 · AdMob 실제 ID 유지 · 10개 언어 · 배너 비겹침.
+ * 광고 전용 빌드(v1.0.2, versionCode 3) 검증 — 인앱 결제 흔적 0건 · AdMob 실제 ID 유지 · 10개 언어 · 배너 비겹침.
  * - BillingClient / BillingManager / AdFreeStore 클래스와 빌드 의존성 없음
  * - remove_ads 문자열·billing_enabled 리소스·광고 제거 UI 0건
  * - 실제 AdMob 앱/배너 ID 유지(릴리스 소스·리소스)
@@ -96,9 +96,9 @@ class AdOnlyTest {
     // ───────────── 버전 · 인앱 결제 흔적 0건 ─────────────
 
     @Test
-    fun version_is1_0_1_code2_andGradleHasNoBillingDependency() {
-        assertEquals("1.0.1", BuildConfig.VERSION_NAME)
-        assertEquals(2, BuildConfig.VERSION_CODE)
+    fun version_is1_0_2_code3_andGradleHasNoBillingDependency() {
+        assertEquals("1.0.2", BuildConfig.VERSION_NAME)
+        assertEquals(3, BuildConfig.VERSION_CODE)
 
         val gradle = File(projectRoot(), "app/build.gradle.kts").readText(Charsets.UTF_8)
         assertFalse("build.gradle 에 billingclient 없음", gradle.contains("billingclient", ignoreCase = true))
@@ -149,7 +149,7 @@ class AdOnlyTest {
         val ids = R.string::class.java.declaredFields.map { it.getInt(null) as Int }
         for (tag in locales) {
             val c = localized(tag)
-            assertEquals("app_version_label $tag", "v1.0.1", c.getString(R.string.app_version_label))
+            assertEquals("app_version_label $tag", "v1.0.2", c.getString(R.string.app_version_label))
             for (id in ids) {
                 val value = runCatching { c.getString(id) }.getOrNull() ?: continue
                 assertFalse("$tag 금지 브랜드: $value", banned.any { value.contains(it, ignoreCase = true) })
@@ -167,7 +167,7 @@ class AdOnlyTest {
             banner == "ca-app-pub-4656291081553950/1749942078" ||
                 banner == "ca-app-pub-3940256099942544/6300978111",
         )
-        assertEquals("v1.0.1", ctx.getString(R.string.app_version_label))
+        assertEquals("v1.0.2", ctx.getString(R.string.app_version_label))
         val root = projectRoot()
         val resBase = File(root, "app/src/main/res/values/strings.xml").readText(Charsets.UTF_8)
         assertTrue(resBase.contains("ca-app-pub-4656291081553950/1749942078"))
@@ -244,7 +244,7 @@ class AdOnlyTest {
         if (downloads.isDirectory) {
             downloads.listFiles()
                 ?.filter {
-                    it.isFile && it.name.startsWith("simple-budget-v1.0.1-adonly") &&
+                    it.isFile && it.name.startsWith("simple-budget-v1.0.2-adonly") &&
                         (it.name.endsWith(".apk") || it.name.endsWith(".aab")) && !it.name.contains("drive-verify")
                 }
                 ?.forEach { artifacts.add(it) }

@@ -108,6 +108,12 @@
     <string name="settings_category_delete_msg">이 카테고리를 삭제할까요? 기존 내역은 기타로 표시돼요.</string>
     <string name="settings_category_deleted">카테고리를 삭제했어요</string>
     <string name="settings_category_builtin">기본</string>
+    <string name="settings_category_edit">카테고리 수정</string>
+    <string name="settings_category_edited">카테고리를 수정했어요</string>
+    <string name="settings_category_duplicate">같은 이름의 카테고리가 이미 있어요</string>
+    <string name="settings_category_builtin_note">기본 카테고리는 이름과 색상을 바꿀 수 있고 삭제는 할 수 없어요.</string>
+    <string name="input_category_manage">편집</string>
+    <string name="input_category_add">+ 추가</string>
     <string name="settings_section_data">데이터</string>
     <string name="settings_export_csv">CSV 내보내기</string>
     <string name="settings_export_csv_desc">내역을 CSV 파일로 저장해요</string>
@@ -137,7 +143,7 @@
     <string name="settings_local_only">로그인·은행 연동·문자 권한 없이 내역은 이 기기에만 저장돼요.</string>
     <string name="settings_admob_notice">광고는 하단 배너만 표시되고 앱을 열 때 전면광고는 없어요. AdMob(Google)이 광고 제공을 위해 기기 ID를 사용할 수 있어요.</string>
     <string name="settings_version">버전 %1$s</string>
-    <string name="app_version_label">v1.0.1</string>
+    <string name="app_version_label">v1.0.2</string>
     <string name="contact_title">문의하기 · 앱 정보</string>
     <string name="contact_operator_label">운영자</string>
     <string name="contact_operator_value">psdus</string>

@@ -108,6 +108,12 @@
     <string name="settings_category_delete_msg">¿Eliminar esta categoría? Los registros existentes pasarán a Otros.</string>
     <string name="settings_category_deleted">Categoría eliminada</string>
     <string name="settings_category_builtin">Básica</string>
+    <string name="settings_category_edit">Editar categoría</string>
+    <string name="settings_category_edited">Categoría actualizada</string>
+    <string name="settings_category_duplicate">Ya existe una categoría con este nombre</string>
+    <string name="settings_category_builtin_note">Las categorías básicas se pueden renombrar o cambiar de color, pero no eliminar.</string>
+    <string name="input_category_manage">Editar</string>
+    <string name="input_category_add">+ Agregar</string>
     <string name="settings_section_data">Datos</string>
     <string name="settings_export_csv">Exportar CSV</string>
     <string name="settings_export_csv_desc">Guarda tus registros en un archivo CSV</string>
@@ -137,7 +143,7 @@
     <string name="settings_local_only">Sin iniciar sesión, sin enlace bancario ni acceso a SMS. Tus registros solo están en este dispositivo.</string>
     <string name="settings_admob_notice">Los anuncios solo aparecen en un banner inferior, nunca a pantalla completa al abrir. AdMob (Google) puede usar identificadores del dispositivo para mostrar anuncios.</string>
     <string name="settings_version">Versión %1$s</string>
-    <string name="app_version_label">v1.0.1</string>
+    <string name="app_version_label">v1.0.2</string>
     <string name="contact_title">Contacto e información</string>
     <string name="contact_operator_label">Operador</string>
     <string name="contact_operator_value">psdus</string>

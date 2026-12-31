@@ -79,10 +79,14 @@ class MainActivity : AppCompatActivity() {
     internal var recAmount: String = ""
     internal var recMemo: String = ""
 
-    // ── 카테고리 추가 폼 상태
+    // ── 카테고리 추가/편집 폼 상태
     internal var catFormType: TxType = TxType.EXPENSE
     internal var catFormColor: Int = 0
     internal var catFormName: String = ""
+    /** 편집 중인 카테고리 id — null 이면 새 카테고리 추가. */
+    internal var catEditId: String? = null
+    /** 카테고리 폼을 연 곳 — "input" 이면 저장 후 입력 화면으로 돌아가 새 카테고리를 선택한다. */
+    internal var catFormReturn: String? = null
 
     private var recurringAddedOnOpen: Int = 0
 
@@ -163,6 +167,8 @@ class MainActivity : AppCompatActivity() {
     internal fun selectTab(index: Int) {
         tab = index
         sub = null
+        catEditId = null
+        catFormReturn = null
         render()
     }
 
@@ -173,6 +179,8 @@ class MainActivity : AppCompatActivity() {
 
     internal fun closeSub() {
         sub = null
+        catEditId = null
+        catFormReturn = null
         render()
     }
 
@@ -262,6 +270,7 @@ class MainActivity : AppCompatActivity() {
 
     internal fun categoryName(c: Category?): String = when {
         c == null -> ""
+        c.name.isNotBlank() -> c.name
         c.builtInKey != null -> getString(Defaults.builtInRes(c.builtInKey))
         else -> c.name
     }

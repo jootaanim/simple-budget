@@ -108,6 +108,12 @@
     <string name="settings_category_delete_msg">Xóa danh mục này? Ghi chép cũ sẽ hiện là Khác.</string>
     <string name="settings_category_deleted">Đã xóa danh mục</string>
     <string name="settings_category_builtin">Cơ bản</string>
+    <string name="settings_category_edit">Sửa danh mục</string>
+    <string name="settings_category_edited">Đã cập nhật danh mục</string>
+    <string name="settings_category_duplicate">Đã có danh mục cùng tên</string>
+    <string name="settings_category_builtin_note">Danh mục cơ bản có thể đổi tên hoặc đổi màu nhưng không thể xóa.</string>
+    <string name="input_category_manage">Sửa</string>
+    <string name="input_category_add">+ Thêm</string>
     <string name="settings_section_data">Dữ liệu</string>
     <string name="settings_export_csv">Xuất CSV</string>
     <string name="settings_export_csv_desc">Lưu ghi chép vào tệp CSV</string>
@@ -137,7 +143,7 @@
     <string name="settings_local_only">Không cần đăng nhập, liên kết ngân hàng hay quyền SMS. Ghi chép chỉ lưu trên thiết bị này.</string>
     <string name="settings_admob_notice">Quảng cáo chỉ hiển thị dạng banner dưới cùng, không có quảng cáo toàn màn hình khi mở. AdMob (Google) có thể dùng ID thiết bị để phục vụ quảng cáo.</string>
     <string name="settings_version">Phiên bản %1$s</string>
-    <string name="app_version_label">v1.0.1</string>
+    <string name="app_version_label">v1.0.2</string>
     <string name="contact_title">Liên hệ &amp; thông tin</string>
     <string name="contact_operator_label">Nhà phát triển</string>
     <string name="contact_operator_value">psdus</string>

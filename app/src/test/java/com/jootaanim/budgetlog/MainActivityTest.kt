@@ -658,9 +658,13 @@ class MainActivityTest {
         click(act.window.decorView, "tab_settings")
         click(act.window.decorView, "row_categories")
         assertNotNull(find(act.window.decorView, "category_row_food"))
-        // 기본 카테고리는 삭제 UI 없음(클릭해도 다이얼로그 없음)
+        // 기본 카테고리 행을 누르면 삭제가 아니라 이름·색 편집 화면이 열린다(삭제 버튼 없음).
         click(act.window.decorView, "category_row_food")
-        assertNull(ShadowDialog.getLatestDialog())
+        assertEquals("category_edit", act.sub)
+        assertNull(find(act.window.decorView, "cat_delete"))
+        assertNotNull(find(act.window.decorView, "cat_builtin_note"))
+        click(act.window.decorView, "sub_back")
+        assertEquals("categories", act.sub)
 
         click(act.window.decorView, "category_add")
         assertEquals("category_new", act.sub)
@@ -683,15 +687,18 @@ class MainActivityTest {
         click(act.window.decorView, "tab_add")
         assertNotNull(find(act.window.decorView, "input_cat_${custom.id}"))
 
-        // 사용 카테고리를 삭제하면 내역은 '기타' 로 이동
+        // 사용자 카테고리 편집 화면의 삭제 버튼 → 확인 → 내역은 '기타' 로 이동
         addTx(act, TxType.EXPENSE, 30_000, custom.id, LocalDate.now().toString(), "사료")
         click(act.window.decorView, "tab_settings")
         click(act.window.decorView, "row_categories")
         click(act.window.decorView, "category_row_${custom.id}")
+        assertEquals("category_edit", act.sub)
+        click(act.window.decorView, "cat_delete")
         assertNotNull(ShadowDialog.getLatestDialog())
         (ShadowDialog.getLatestDialog() as AlertDialog).getButton(DialogInterface.BUTTON_POSITIVE).performClick()
         idle()
         assertEquals("카테고리를 삭제했어요", lastToast())
+        assertEquals("categories", act.sub)
         assertNull(act.store.categoryById(custom.id))
         assertEquals("other", act.store.transactions.single().categoryId)
     }

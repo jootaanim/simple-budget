@@ -71,7 +71,7 @@ internal fun MainActivity.buildSettingsScreen(): View {
             getString(R.string.settings_section_categories),
             "${store.categories.size}",
             "row_categories", "row_categories_value",
-        ) { openSub("categories") }
+        ) { catFormReturn = null; openSub("categories") }
     )
     col.addView(catCard)
 
@@ -315,11 +315,12 @@ internal fun MainActivity.buildSubScreen(name: String): View {
         "recurring_new", "recurring_edit" -> buildRecurringFormScreen()
         "categories" -> buildCategoryListScreen()
         "category_new" -> buildCategoryFormScreen()
+        "category_edit" -> buildCategoryFormScreen()
         else -> buildSettingsScreen()
     }
 }
 
-private fun MainActivity.subHeader(titleRes: Int): View {
+private fun MainActivity.subHeader(titleRes: Int, onBack: (() -> Unit)? = null): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -336,7 +337,7 @@ private fun MainActivity.subHeader(titleRes: Int): View {
         contentDescription = getString(R.string.back_desc)
         tag = "sub_back"
         layoutParams = LinearLayout.LayoutParams(dp(40f), dp(40f))
-        setOnClickListener { closeSub() }
+        setOnClickListener { if (onBack != null) onBack() else closeSub() }
     }
     row.addView(back)
     row.addView(
@@ -715,6 +716,7 @@ internal fun MainActivity.buildCategoryListScreen(): View {
         tag = "category_add", heightDp = 46f, radiusDp = 14f, sizeSp = 15f,
     )
     add.setOnClickListener {
+        catEditId = null
         catFormType = TxType.EXPENSE
         catFormColor = 0
         catFormName = ""
@@ -734,12 +736,10 @@ internal fun MainActivity.buildCategoryListScreen(): View {
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(2f), dp(12f), dp(2f), dp(12f))
                 tag = "category_row_" + c.id
-                if (!builtIn) {
-                    isClickable = true
-                    isFocusable = true
-                    background = rippleBg(col(R.color.card), 12f)
-                    setOnClickListener { confirmDeleteCategory(c) }
-                }
+                isClickable = true
+                isFocusable = true
+                background = rippleBg(col(R.color.card), 12f)
+                setOnClickListener { openCategoryEdit(c) }
             }
             row.addView(
                 View(this).apply {
@@ -760,14 +760,25 @@ internal fun MainActivity.buildCategoryListScreen(): View {
                         background = rounded(col(R.color.fill), 10f)
                     }
                 )
-            } else {
-                row.addView(styledText("›", 19f, col(R.color.text_faint), bold = true))
             }
+            row.addView(
+                styledText("›", 19f, col(R.color.text_faint), bold = true),
+                LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(6f) }
+            )
             card.addView(row)
         }
         col.addView(card)
     }
     return scroll
+}
+
+/** 카테고리 행을 누르면 이름·색을 고치는 편집 화면을 연다(기본·사용자 모두). */
+internal fun MainActivity.openCategoryEdit(c: Category) {
+    catEditId = c.id
+    catFormName = categoryName(c)
+    catFormColor = c.colorIndex
+    catFormType = c.type
+    openSub("category_edit")
 }
 
 internal fun MainActivity.confirmDeleteCategory(c: Category) {
@@ -777,54 +788,84 @@ internal fun MainActivity.confirmDeleteCategory(c: Category) {
         .setNegativeButton(R.string.btn_cancel, null)
         .setPositiveButton(R.string.btn_delete) { _, _ ->
             if (store.deleteCategory(c.id)) {
+                if (inputCategoryId == c.id) {
+                    inputCategoryId = if (c.type == TxType.INCOME) "income_other" else "other"
+                }
+                if (recCategoryId == c.id) {
+                    recCategoryId = if (c.type == TxType.INCOME) "income_other" else "other"
+                }
+                catEditId = null
                 toast(getString(R.string.settings_category_deleted))
-                render()
+                openSub("categories")
             }
         }
         .show()
 }
 
 internal fun MainActivity.buildCategoryFormScreen(): View {
+    val editing = catEditId != null
+    val editingCategory = catEditId?.let { store.categoryById(it) }
     val (scroll, col) = subScroll("category_form_screen")
-    col.addView(subHeader(R.string.settings_category_add))
+    col.addView(
+        subHeader(if (editing) R.string.settings_category_edit else R.string.settings_category_add) {
+            if (!editing && catFormReturn == "input") {
+                closeSub()
+            } else {
+                // 편집·추가 폼에서 뒤로 → 카테고리 목록으로 돌아간다(입력 화면에서 들어온 경우는 유지).
+                catEditId = null
+                if (catFormReturn != "input") catFormReturn = null
+                openSub("categories")
+            }
+        }
+    )
 
     col.addView(formLabel(R.string.settings_category_name))
     val nameEdit = formEditText(catFormName, R.string.settings_category_name_hint, numeric = false, tagName = "cat_name") { catFormName = it }
     col.addView(nameEdit, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(10f) })
 
-    col.addView(formLabel(R.string.input_category))
-    val seg = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        background = rounded(col(R.color.fill), 16f)
-        setPadding(dp(4f), dp(4f), dp(4f), dp(4f))
-    }
-    for ((type, res, tagName) in listOf(
-        Triple(TxType.EXPENSE, R.string.input_type_expense, "cat_type_expense"),
-        Triple(TxType.INCOME, R.string.input_type_income, "cat_type_income"),
-    )) {
-        val selected = catFormType == type
-        val tv = TextView(this).apply {
-            text = getString(res)
-            gravity = Gravity.CENTER
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f)
-            setTextColor(if (selected) col(R.color.white) else col(R.color.text_secondary))
-            typeface = boldTypeface()
-            includeFontPadding = false
-            background = rounded(if (selected) col(R.color.brand) else 0x00000000, 13f)
-            isClickable = true
-            isFocusable = true
-            tag = tagName
-            layoutParams = LinearLayout.LayoutParams(0, dp(38f), 1f)
-            setOnClickListener {
-                if (catFormType != type) {
-                    catFormType = type
-                    render()
+    if (!editing) {
+        col.addView(formLabel(R.string.input_category))
+        val seg = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            background = rounded(col(R.color.fill), 16f)
+            setPadding(dp(4f), dp(4f), dp(4f), dp(4f))
+        }
+        for ((type, res, tagName) in listOf(
+            Triple(TxType.EXPENSE, R.string.input_type_expense, "cat_type_expense"),
+            Triple(TxType.INCOME, R.string.input_type_income, "cat_type_income"),
+        )) {
+            val selected = catFormType == type
+            val tv = TextView(this).apply {
+                text = getString(res)
+                gravity = Gravity.CENTER
+                setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f)
+                setTextColor(if (selected) col(R.color.white) else col(R.color.text_secondary))
+                typeface = boldTypeface()
+                includeFontPadding = false
+                background = rounded(if (selected) col(R.color.brand) else 0x00000000, 13f)
+                isClickable = true
+                isFocusable = true
+                tag = tagName
+                layoutParams = LinearLayout.LayoutParams(0, dp(38f), 1f)
+                setOnClickListener {
+                    if (catFormType != type) {
+                        catFormType = type
+                        render()
+                    }
                 }
             }
+            seg.addView(tv)
         }
-        seg.addView(tv)
+        col.addView(seg, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(10f) })
+    } else if (editingCategory?.builtInKey != null) {
+        col.addView(
+            styledText(getString(R.string.settings_category_builtin_note), 12.5f, col(R.color.text_secondary)).apply {
+                setLineSpacing(dp(2f).toFloat(), 1f)
+                setPadding(dp(4f), 0, dp(4f), dp(10f))
+                tag = "cat_builtin_note"
+            }
+        )
     }
-    col.addView(seg, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(10f) })
 
     col.addView(formLabel(R.string.settings_category_color))
     val colors = LinearLayout(this).apply {
@@ -871,6 +912,17 @@ internal fun MainActivity.buildCategoryFormScreen(): View {
     save.layoutParams = LinearLayout.LayoutParams(MATCH, dp(48f))
     save.setOnClickListener { saveCategoryForm() }
     col.addView(save)
+
+    // 사용자 카테고리만 삭제 가능(기본 카테고리는 이름·색만 바꾼다).
+    if (editing && editingCategory != null && editingCategory.builtInKey == null) {
+        val del = pillButton(
+            getString(R.string.btn_delete), col(R.color.red_deep), col(R.color.red_soft),
+            tag = "cat_delete", heightDp = 44f, radiusDp = 16f, sizeSp = 14f,
+        )
+        del.layoutParams = LinearLayout.LayoutParams(MATCH, dp(44f)).apply { topMargin = dp(8f) }
+        del.setOnClickListener { confirmDeleteCategory(editingCategory) }
+        col.addView(del)
+    }
     return scroll
 }
 
@@ -880,10 +932,45 @@ internal fun MainActivity.saveCategoryForm() {
         toast(getString(R.string.settings_category_name_empty))
         return
     }
-    store.addCategory(name, catFormType, catFormColor)
+    val editId = catEditId
+    val existing = editId?.let { store.categoryById(it) }
+    if (existing != null) {
+        if (store.findCategoryByName(name, existing.type, exceptId = existing.id) != null) {
+            toast(getString(R.string.settings_category_duplicate))
+            return
+        }
+        if (!store.renameCategory(existing.id, name)) {
+            toast(getString(R.string.settings_category_duplicate))
+            return
+        }
+        if (existing.colorIndex != catFormColor) store.setCategoryColor(existing.id, catFormColor)
+        catEditId = null
+        toast(getString(R.string.settings_category_edited))
+        openSub("categories")
+        return
+    }
+    if (store.findCategoryByName(name, catFormType) != null) {
+        toast(getString(R.string.settings_category_duplicate))
+        return
+    }
+    val created = store.addCategoryChecked(name, catFormType, catFormColor)
+    if (created == null) {
+        toast(getString(R.string.settings_category_duplicate))
+        return
+    }
     catFormName = ""
     toast(getString(R.string.settings_category_saved))
-    openSub("categories")
+    if (catFormReturn == "input") {
+        catFormReturn = null
+        catEditId = null
+        if (catFormType == inputType || (inputType == TxType.TRANSFER && catFormType == TxType.EXPENSE)) {
+            inputCategoryId = created.id
+        }
+        // 입력 화면으로 바로 돌아가 새 카테고리를 선택된 칩으로 보여 준다.
+        closeSub()
+    } else {
+        openSub("categories")
+    }
 }
 
 // ───────────────────────── 문의하기 · 앱 정보 ─────────────────────────

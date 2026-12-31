@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
+import android.widget.EditText
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
@@ -24,9 +25,10 @@ import java.io.FileOutputStream
 import java.time.LocalDate
 
 /**
- * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 4장을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/budget-store-v1.0.1/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
+ * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
+ * 저장 위치: downloads/budget-store-v1.0.2/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
  *  01_calendar.png · 02_input.png · 03_stats.png · 04_settings.png
+ *  05_input_categories.png · 06_categories_list.png · 07_category_edit.png · 08_category_add.png
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -40,7 +42,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/budget-store-v1.0.1/screenshots")
+                File("/workspace/downloads/budget-store-v1.0.2/screenshots")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
@@ -187,6 +189,87 @@ class ScreenshotRenderTest {
         assertTrue(find(act.window.decorView, "row_budget") != null)
         assertTrue(find(act.window.decorView, "remove_ads_card") == null)
         assertEquals(View.GONE, act.bannerSlot.visibility)
+        act.finish()
+    }
+
+    /** v1.0.2 — 입력 화면의 카테고리 추가·편집 진입점, 지출/수입 항목 관리, 이름 변경·추가 화면. */
+    @Test
+    fun renderCategoryEditScreens() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        idle()
+        val act = controller.get()
+        seed(act)
+        act.viewYear = 2026
+        act.viewMonth = 12
+        act.selectedDate = LocalDate.of(2026, 12, 29)
+        // 이름을 바꾼 지출·수입 항목과 사용자가 새로 추가한 수입 항목
+        act.store.renameCategory("food", "밥값")
+        act.store.renameCategory("salary", "월급")
+        act.store.renameCategory("transport", "출퇴근")
+        act.store.addCategory("로또당첨", TxType.INCOME, 5)
+        act.store.setCategoryColor("leisure", 6)
+
+        // 05 입력 — 카테고리 머리줄의 편집 · + 추가 와 바뀐 이름의 칩
+        act.selectTab(MainActivity.TAB_ADD)
+        idle()
+        for (k in listOf("1", "2", "5", "0", "0")) {
+            find(act.window.decorView, "key_$k")!!.performClick()
+            idle(1)
+        }
+        find(act.window.decorView, "input_cat_food")!!.performClick()
+        idle()
+        act.inputMemo = "점심 식비"
+        act.render()
+        idle()
+        val inputCats = captureBase(act)
+        save(inputCats, "05_input_categories.png")
+        val foodChip = find(act.window.decorView, "input_cat_food") as TextView
+        assertTrue("바뀐 이름 칩: ${foodChip.text}", foodChip.text.toString() == "밥값")
+        assertTrue(find(act.window.decorView, "input_category_add") != null)
+        assertTrue(find(act.window.decorView, "input_category_manage") != null)
+
+        // 06 설정 > 카테고리 목록 — 지출/수입 항목 관리
+        find(act.window.decorView, "tab_settings")!!.performClick()
+        idle()
+        find(act.window.decorView, "row_categories")!!.performClick()
+        idle()
+        layoutFull(act)
+        val list = captureBase(act)
+        save(list, "06_categories_list.png")
+        val salaryName = find(act.window.decorView, "category_name_salary") as TextView
+        val foodName = find(act.window.decorView, "category_name_food") as TextView
+        assertTrue(salaryName.text.toString() == "월급")
+        assertTrue(foodName.text.toString() == "밥값")
+
+        // 07 항목 이름 변경 — 수입 '월급' 편집 화면
+        find(act.window.decorView, "category_row_salary")!!.performClick()
+        idle()
+        layoutFull(act)
+        val edit = captureBase(act)
+        save(edit, "07_category_edit.png")
+        assertTrue((find(act.window.decorView, "cat_name") as EditText).text.toString() == "월급")
+        assertTrue(find(act.window.decorView, "cat_builtin_note") != null)
+
+        // 08 항목 추가 — 입력 화면의 + 추가 로 연 수입 카테고리 추가 화면
+        find(act.window.decorView, "sub_back")!!.performClick()
+        idle()
+        find(act.window.decorView, "sub_back")!!.performClick()
+        idle()
+        find(act.window.decorView, "tab_add")!!.performClick()
+        idle()
+        find(act.window.decorView, "input_type_income")!!.performClick()
+        idle()
+        find(act.window.decorView, "input_category_add")!!.performClick()
+        idle()
+        act.catFormName = "이자수입"
+        act.catFormColor = 3
+        act.render()
+        idle()
+        layoutFull(act)
+        val add = captureBase(act)
+        save(add, "08_category_add.png")
+        assertTrue((find(act.window.decorView, "cat_name") as EditText).text.toString() == "이자수입")
+        assertTrue(find(act.window.decorView, "cat_save") != null)
         act.finish()
     }
 }

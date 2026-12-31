@@ -113,9 +113,9 @@ class BrandingAndLocaleTest {
         }
         val extras = listOf(
             File(srcRoot, "README.md"),
-            File("/workspace/downloads/budget-store-v1.0.1/playstore_listings_10lang.json"),
-            File("/workspace/downloads/budget-store-v1.0.1/playstore_listings_10lang.md"),
-            File("/workspace/downloads/budget-store-v1.0.1/NOTES.md"),
+            File("/workspace/downloads/budget-store-v1.0.2/playstore_listings_10lang.json"),
+            File("/workspace/downloads/budget-store-v1.0.2/playstore_listings_10lang.md"),
+            File("/workspace/downloads/budget-store-v1.0.2/NOTES.md"),
         )
         for (f in extras) {
             if (f.isFile && containsBanned(f.readText(Charsets.UTF_8))) hits.add(f.path)
@@ -166,7 +166,7 @@ class BrandingAndLocaleTest {
             )) {
                 assertTrue("non-blank $tag $id", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.2", c.getString(R.string.app_version_label))
             if (tag != "en" && tag != "fr") { // 프랑스어 Calendrier 등은 영어와 철자가 다르지만 some 탭은 비슷할 수 있어 핵심만 확인
                 assertFalse("tab_calendar translated $tag", c.getString(R.string.tab_calendar) == "Calendar")
                 assertFalse("tab_add translated $tag", c.getString(R.string.tab_add) == "Add")

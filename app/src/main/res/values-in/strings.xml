@@ -108,6 +108,12 @@
     <string name="settings_category_delete_msg">Hapus kategori ini? Catatan lama akan tampil sebagai Lainnya.</string>
     <string name="settings_category_deleted">Kategori dihapus</string>
     <string name="settings_category_builtin">Dasar</string>
+    <string name="settings_category_edit">Ubah kategori</string>
+    <string name="settings_category_edited">Kategori diperbarui</string>
+    <string name="settings_category_duplicate">Kategori dengan nama ini sudah ada</string>
+    <string name="settings_category_builtin_note">Kategori dasar bisa diganti nama atau warnanya, tetapi tidak bisa dihapus.</string>
+    <string name="input_category_manage">Ubah</string>
+    <string name="input_category_add">+ Tambah</string>
     <string name="settings_section_data">Data</string>
     <string name="settings_export_csv">Ekspor CSV</string>
     <string name="settings_export_csv_desc">Simpan catatan ke file CSV</string>
@@ -137,7 +143,7 @@
     <string name="settings_local_only">Tanpa login, tanpa koneksi bank, tanpa akses SMS. Catatan hanya tersimpan di perangkat ini.</string>
     <string name="settings_admob_notice">Iklan hanya tampil sebagai banner bawah, tidak pernah layar penuh saat dibuka. AdMob (Google) dapat memakai ID perangkat untuk menayangkan iklan.</string>
     <string name="settings_version">Versi %1$s</string>
-    <string name="app_version_label">v1.0.1</string>
+    <string name="app_version_label">v1.0.2</string>
     <string name="contact_title">Kontak &amp; info aplikasi</string>
     <string name="contact_operator_label">Operator</string>
     <string name="contact_operator_value">psdus</string>

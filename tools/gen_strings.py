@@ -14,7 +14,7 @@ RES = os.path.join(ROOT, "app", "src", "main", "res")
 ADMOB_BANNER_UNIT_ID = "ca-app-pub-4656291081553950/1749942078"
 PRIVACY_URL = "https://jootaanim.github.io/simple-budget/privacy-policy.html"
 CONTACT_URL = "https://jootaanim.github.io/simple-budget/contact.html"
-VERSION_LABEL = "v1.0.1"
+VERSION_LABEL = "v1.0.2"
 
 LANGS = [
     ("values", 0),          # en (default)
@@ -196,6 +196,12 @@ k("settings_category_delete_msg", "Delete this category? Existing entries will s
   "¿Eliminar esta categoría? Los registros existentes pasarán a Otros.", "Excluir esta categoria? Os registros existentes vão aparecer como Outros.", "Diese Kategorie löschen? Bestehende Einträge erscheinen unter Sonstiges.", "Supprimer cette catégorie ? Les entrées existantes apparaîtront en Autre.", "Hapus kategori ini? Catatan lama akan tampil sebagai Lainnya.", "Xóa danh mục này? Ghi chép cũ sẽ hiện là Khác.")
 k("settings_category_deleted", "Category deleted", "카테고리를 삭제했어요", "カテゴリを削除しました", "已刪除分類", "Categoría eliminada", "Categoria excluída", "Kategorie gelöscht", "Catégorie supprimée", "Kategori dihapus", "Đã xóa danh mục")
 k("settings_category_builtin", "Basic", "기본", "基本", "基本", "Básica", "Básica", "Standard", "De base", "Dasar", "Cơ bản")
+k("settings_category_edit", "Edit category", "카테고리 수정", "カテゴリを編集", "編輯分類", "Editar categoría", "Editar categoria", "Kategorie bearbeiten", "Modifier la catégorie", "Ubah kategori", "Sửa danh mục")
+k("settings_category_edited", "Category updated", "카테고리를 수정했어요", "カテゴリを更新しました", "已更新分類", "Categoría actualizada", "Categoria atualizada", "Kategorie aktualisiert", "Catégorie mise à jour", "Kategori diperbarui", "Đã cập nhật danh mục")
+k("settings_category_duplicate", "A category with this name already exists", "같은 이름의 카테고리가 이미 있어요", "同じ名前のカテゴリがすでにあります", "已有相同名稱的分類", "Ya existe una categoría con este nombre", "Já existe uma categoria com esse nome", "Eine Kategorie mit diesem Namen gibt es bereits", "Une catégorie porte déjà ce nom", "Kategori dengan nama ini sudah ada", "Đã có danh mục cùng tên")
+k("settings_category_builtin_note", "Basic categories can be renamed or recolored, but not deleted.", "기본 카테고리는 이름과 색상을 바꿀 수 있고 삭제는 할 수 없어요.", "基本カテゴリは名前や色を変えられますが、削除はできません。", "基本分類可以更改名稱與顏色，但無法刪除。", "Las categorías básicas se pueden renombrar o cambiar de color, pero no eliminar.", "As categorias básicas podem ser renomeadas ou ter a cor alterada, mas não excluídas.", "Standardkategorien können umbenannt oder umgefärbt, aber nicht gelöscht werden.", "Les catégories de base peuvent être renommées ou recolorées, mais pas supprimées.", "Kategori dasar bisa diganti nama atau warnanya, tetapi tidak bisa dihapus.", "Danh mục cơ bản có thể đổi tên hoặc đổi màu nhưng không thể xóa.")
+k("input_category_manage", "Edit", "편집", "編集", "編輯", "Editar", "Editar", "Bearbeiten", "Modifier", "Ubah", "Sửa")
+k("input_category_add", "+ Add", "+ 추가", "＋追加", "＋新增", "+ Agregar", "+ Adicionar", "+ Hinzufügen", "+ Ajouter", "+ Tambah", "+ Thêm")
 
 k("settings_section_data", "Data", "데이터", "データ", "資料", "Datos", "Dados", "Daten", "Données", "Data", "Dữ liệu")
 k("settings_export_csv", "Export CSV", "CSV 내보내기", "CSV書き出し", "匯出 CSV", "Exportar CSV", "Exportar CSV", "CSV exportieren", "Exporter en CSV", "Ekspor CSV", "Xuất CSV")

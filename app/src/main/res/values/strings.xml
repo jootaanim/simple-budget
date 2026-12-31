@@ -108,6 +108,12 @@
     <string name="settings_category_delete_msg">Delete this category? Existing entries will show as Other.</string>
     <string name="settings_category_deleted">Category deleted</string>
     <string name="settings_category_builtin">Basic</string>
+    <string name="settings_category_edit">Edit category</string>
+    <string name="settings_category_edited">Category updated</string>
+    <string name="settings_category_duplicate">A category with this name already exists</string>
+    <string name="settings_category_builtin_note">Basic categories can be renamed or recolored, but not deleted.</string>
+    <string name="input_category_manage">Edit</string>
+    <string name="input_category_add">+ Add</string>
     <string name="settings_section_data">Data</string>
     <string name="settings_export_csv">Export CSV</string>
     <string name="settings_export_csv_desc">Save your entries to a CSV file</string>
@@ -137,7 +143,7 @@
     <string name="settings_local_only">No login, bank link, or SMS access. Your entries stay on this device only.</string>
     <string name="settings_admob_notice">Ads appear only as a bottom banner, never full-screen on open. AdMob (Google) may use device IDs to serve ads.</string>
     <string name="settings_version">Version %1$s</string>
-    <string name="app_version_label">v1.0.1</string>
+    <string name="app_version_label">v1.0.2</string>
     <string name="contact_title">Contact &amp; app info</string>
     <string name="contact_operator_label">Operator</string>
     <string name="contact_operator_value">psdus</string>
