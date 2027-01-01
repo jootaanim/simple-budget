@@ -223,7 +223,8 @@ internal fun MainActivity.buildCalendarScreen(): View {
             val inPeriod = !date.isBefore(period.start) && !date.isAfter(period.end)
             val cell = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_HORIZONTAL
+                // 요일 헤더와 같은 weight=1 칸의 정중앙에 날짜 숫자·미니 금액을 세로·가로 모두 가운데로 모은다.
+                gravity = Gravity.CENTER
                 tag = "cal_day_" + date.toString()
                 layoutParams = LinearLayout.LayoutParams(0, dp(40f), 1f).apply {
                     setMargins(dp(1f), dp(1f), dp(1f), dp(1f))
@@ -256,9 +257,12 @@ internal fun MainActivity.buildCalendarScreen(): View {
             cell.addView(
                 styledText(date.dayOfMonth.toString(), 12f, numColor, bold = isSelected || isToday).apply {
                     includeFontPadding = false
-                    setPadding(0, dp(3f), 0, 0)
+                    // 세로 LinearLayout 기본 LayoutParams 는 width=MATCH_PARENT 라 START 로 붙는다.
+                    // 칸 전체 폭을 쓰되 TextView 자체 gravity=CENTER 로 칸 중심축에 글자를 맞춘다.
+                    gravity = Gravity.CENTER
                     tag = "cal_day_num_" + date.toString()
-                }
+                },
+                LinearLayout.LayoutParams(MATCH, WRAP),
             )
             val sum = daySums[date]
             val label = when {
@@ -275,10 +279,12 @@ internal fun MainActivity.buildCalendarScreen(): View {
                         medium = true,
                     ).apply {
                         includeFontPadding = false
+                        gravity = Gravity.CENTER
                         maxLines = 1
                         setPadding(0, dp(1f), 0, 0)
                         tag = "cal_day_amt_" + date.toString()
-                    }
+                    },
+                    LinearLayout.LayoutParams(MATCH, WRAP),
                 )
             }
             row.addView(cell)
@@ -338,6 +344,7 @@ internal fun MainActivity.openInputForDate(date: LocalDate) {
     inputDate = date
     inputDigits = ""
     inputMemo = ""
+    receiptNotice = false
     tab = MainActivity.TAB_ADD
     sub = null
     render()

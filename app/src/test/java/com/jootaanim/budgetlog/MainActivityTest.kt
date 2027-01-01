@@ -221,7 +221,8 @@ class MainActivityTest {
     fun calendar_selectDay_updatesSelectedList_andEmptyDayShowsMessage() {
         val act = launch()
         val today = LocalDate.now()
-        val other = today.minusDays(1)
+        // 월 시작일(1일)에도 이번 기간 안의 다른 날짜를 고르도록 한다.
+        val other = if (today.dayOfMonth > 1) today.minusDays(1) else today.plusDays(1)
         addTx(act, TxType.EXPENSE, 7_000, "food", other.toString(), "어제 간식")
         act.render()
         idle()
@@ -257,7 +258,8 @@ class MainActivityTest {
     @Test
     fun calendar_addThisDay_opensInputWithThatDate() {
         val act = launch()
-        val d = LocalDate.now().minusDays(2)
+        val today = LocalDate.now()
+        val d = if (today.dayOfMonth > 2) today.minusDays(2) else today.plusDays(2)
         click(act.window.decorView, "cal_day_$d")
         click(act.window.decorView, "cal_add_day")
         assertEquals(MainActivity.TAB_ADD, act.tab)

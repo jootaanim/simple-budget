@@ -26,9 +26,12 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/budget-store-v1.0.2/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
+ * 저장 위치: downloads/budget-store-v1.0.3/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
  *  01_calendar.png · 02_input.png · 03_stats.png · 04_settings.png
  *  05_input_categories.png · 06_categories_list.png · 07_category_edit.png · 08_category_add.png
+ *  09_calendar_today_selected.png · 10_calendar_with_amounts.png (v1.0.3 달력 가운데 정렬)
+ *  11_receipt_scan_input.png · 12_receipt_result.png (v1.0.3 영수증 스캔 · OCR 자동 입력)
+ *  13_receipt_batch_review.png · 14_receipt_batch_review_edited.png (v1.0.3 여러 장 일괄 검토 · 수정)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -42,7 +45,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/budget-store-v1.0.2/screenshots")
+                File("/workspace/downloads/budget-store-v1.0.3/screenshots")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
@@ -99,6 +102,9 @@ class ScreenshotRenderTest {
     }
 
     private fun find(root: View, tag: String): View? = findTagIn(root, tag)
+
+    private fun textOf(act: MainActivity, tag: String): String =
+        (find(act.window.decorView, tag) as? TextView)?.text?.toString() ?: ""
 
     private fun t(
         type: TxType, amount: Long, categoryId: String, method: String, memo: String, date: String,
@@ -271,5 +277,138 @@ class ScreenshotRenderTest {
         assertTrue((find(act.window.decorView, "cat_name") as EditText).text.toString() == "이자수입")
         assertTrue(find(act.window.decorView, "cat_save") != null)
         act.finish()
+    }
+
+    /** v1.0.3 — 달력 날짜 숫자 가운데 정렬: 오늘(1일) 선택 상태 + 수입·지출 내역이 있는 달력. */
+    @Test
+    fun renderCalendarAlignmentScreens() {
+        val today = LocalDate.now()
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        idle()
+        val act = controller.get()
+        act.viewYear = today.year
+        act.viewMonth = today.monthValue
+        act.selectedDate = today
+        act.selectTab(MainActivity.TAB_CALENDAR)
+        idle()
+        val selected = captureBase(act)
+        save(selected, "09_calendar_today_selected.png")
+        assertTrue(find(act.window.decorView, "cal_day_$today") != null)
+
+        val y = today.year
+        val m = today.monthValue
+        fun d(day: Int) = LocalDate.of(y, m, day).toString()
+        val s = act.store
+        s.addTransaction(t(TxType.EXPENSE, 12_500, "food", "card", "점심 식비", d(1)))
+        s.addTransaction(t(TxType.EXPENSE, 54_000, "shopping", "card", "겨울 옷", d(3)))
+        s.addTransaction(t(TxType.EXPENSE, 1_550, "transport", "card", "지하철", d(5)))
+        s.addTransaction(t(TxType.INCOME, 3_250_000, "salary", "account", "월급", d(7)))
+        s.addTransaction(t(TxType.EXPENSE, 8_900, "food", "cash", "카페", d(11)))
+        s.addTransaction(t(TxType.EXPENSE, 120_000, "education", "account", "온라인 강의", d(15)))
+        s.addTransaction(t(TxType.EXPENSE, 32_000, "food", "card", "외식", d(20)))
+        s.addTransaction(t(TxType.INCOME, 50_000, "side", "account", "중고 판매", d(20)))
+        s.addTransaction(t(TxType.EXPENSE, 25_000, "health", "card", "약국", d(24)))
+        s.addTransaction(t(TxType.EXPENSE, 2_800, "transport", "card", "버스", d(28)))
+        s.setMonthlyBudget(3_000_000L)
+        act.selectedDate = today
+        act.render()
+        idle()
+        val filled = captureBase(act)
+        save(filled, "10_calendar_with_amounts.png")
+        assertTrue(textOf(act, "cal_day_amt_${d(7)}").isNotEmpty())
+        assertTrue(textOf(act, "cal_day_amt_${d(20)}").contains("3.2만"))
+        act.finish()
+    }
+
+    /** v1.0.3 — 입력 탭의 영수증 스캔 버튼 + OCR 결과가 자동 입력된 확인 화면. */
+    @Test
+    fun renderReceiptScanScreens() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        idle()
+        val act = controller.get()
+        act.selectTab(MainActivity.TAB_ADD)
+        idle()
+        val scan = captureBase(act)
+        save(scan, "11_receipt_scan_input.png")
+        assertTrue(find(act.window.decorView, "receipt_camera") != null)
+        assertTrue(find(act.window.decorView, "receipt_gallery") != null)
+
+        val lines = listOf(
+            "신한카드",
+            "신용승인 매출전표 (고객용)",
+            "가맹점명 : 스타벅스 강남대로점",
+            "카드번호 : 5310-****-****-1234",
+            "승인번호 : 12345678",
+            "거래일시 : 2027-01-01 09:15:32",
+            "공급가액 9,091원",
+            "부가세 909원",
+            "합계 10,000원",
+        )
+        val ok = act.applyReceiptOcr(lines)
+        idle()
+        assertTrue(ok)
+        val result = captureBase(act)
+        save(result, "12_receipt_result.png")
+        assertEquals("10,000원", textOf(act, "input_amount"))
+        assertTrue(find(act.window.decorView, "receipt_notice") != null)
+        act.finish()
+    }
+
+    /** v1.0.3 — 여러 장 영수증 일괄 검토·수정 화면. */
+    @Test
+    fun renderReceiptBatchReviewScreen() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        idle()
+        val act = controller.get()
+        val thumbs = (1..3).map { i -> makeFakeReceiptThumb("thumb_$i.jpg", i) }
+        val linesList = listOf(
+            listOf(
+                "신한카드", "가맹점명 : 스타벅스 강남대로점", "거래일시 : 2027-01-01 09:15:32",
+                "공급가액 9,091원", "부가세 909원", "합계 10,000원",
+            ),
+            listOf("롯데카드", "가맹점명 : GS칼텍스 강남주유소", "거래일자 2027-01-02", "결제금액 45,000원"),
+            emptyList(),
+        )
+        act.startReceiptBatch(linesList, thumbs)
+        idle()
+        val shot = captureBase(act)
+        save(shot, "13_receipt_batch_review.png")
+        assertEquals(3, act.receiptDrafts.size)
+        assertTrue(find(act.window.decorView, "batch_register") != null)
+
+        // 인식 실패 항목을 사용자가 직접 수정해 채운 뒤의 화면
+        act.replaceReceiptDraft(
+            act.receiptDrafts[2].copy(
+                amount = 7_500L, merchant = "동네 약국", categoryId = "health",
+                date = LocalDate.of(2027, 1, 3), failed = false, checked = true,
+            )
+        )
+        act.render()
+        idle()
+        val edited = captureBase(act)
+        save(edited, "14_receipt_batch_review_edited.png")
+        assertEquals("합계 62,500원", textOf(act, "batch_total"))
+        act.finish()
+    }
+
+    /** 검토 화면 미리보기용 가짜 영수증 썸네일 JPEG 를 캐시 폴더에 만든다. */
+    private fun makeFakeReceiptThumb(name: String, variant: Int): String {
+        val dir = File(ctx.cacheDir, "receipt_thumbs").apply { mkdirs() }
+        val file = File(dir, name)
+        val bmp = Bitmap.createBitmap(240, 320, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        c.drawColor(android.graphics.Color.WHITE)
+        val paint = android.graphics.Paint().apply { color = android.graphics.Color.rgb(40, 44, 52) }
+        paint.textSize = 16f
+        c.drawText("RECEIPT " + variant, 18f, 36f, paint)
+        paint.color = android.graphics.Color.rgb(150, 156, 166)
+        for (i in 0 until 7) {
+            val y = 64f + i * 28f
+            c.drawRect(18f, y, 90f + ((i * 37 + variant * 23) % 110), y + 6f, paint)
+        }
+        paint.color = android.graphics.Color.rgb(49, 130, 246)
+        c.drawRect(18f, 276f, 222f, 300f, paint)
+        file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+        return file.absolutePath
     }
 }

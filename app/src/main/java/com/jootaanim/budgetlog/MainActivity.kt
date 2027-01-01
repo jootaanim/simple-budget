@@ -15,6 +15,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.browser.customtabs.CustomTabsIntent
@@ -28,8 +29,13 @@ import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.io.File
 import java.time.LocalDate
 import java.util.Locale
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
 class MainActivity : AppCompatActivity() {
 
@@ -89,6 +95,29 @@ class MainActivity : AppCompatActivity() {
     internal var catFormReturn: String? = null
 
     private var recurringAddedOnOpen: Int = 0
+
+    // ── 영수증 스캔 (온디바이스 OCR) 상태
+    /** OCR 엔진 — 기본은 ML Kit, 테스트에서는 가짜 엔진으로 바꿔 끼울 수 있다. */
+    internal var receiptOcrEngine: ReceiptOcrEngine = MlKitReceiptOcrEngine()
+    /** 단건 스캔으로 입력 폼을 채웠을 때 상단에 띄우는 확인 안내. */
+    internal var receiptNotice: Boolean = false
+    internal var lastReceiptText: String = ""
+    internal val receiptDrafts = ArrayList<ReceiptDraft>()
+    internal var receiptBatchProgress: String = ""
+    internal var receiptBatchRunning: Boolean = false
+    internal var receiptDraftSeq: Int = 0
+    /** 여러 장 일괄 스캔 때 사진 Uri 하나를 (OCR 줄 목록, 썸네일 경로) 로 바꾸는 로더 — 기본은 실제 디코딩+OCR, 테스트에서 갈아 끼운다. */
+    internal var receiptBatchLoader: ((Uri) -> Pair<List<String>?, String>)? = null
+    internal var pendingReceiptFile: File? = null
+    internal val receiptScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    // ── 영수증: 카메라 촬영(1장) · 앨범 다중 선택 · 카메라 권한
+    internal val receiptCameraLauncher =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { ok -> onReceiptCameraResult(ok) }
+    internal val receiptGalleryLauncher =
+        registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris -> onReceiptGalleryPicked(uris) }
+    internal val receiptPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> onReceiptCameraPermissionResult(granted) }
 
     // ── CSV 내보내기 / 가져오기 (기기 저장소 선택창 — 권한 없이 SAF 로 연다)
     private val createCsvLauncher =
@@ -157,6 +186,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        try {
+            receiptScope.cancel()
+        } catch (_: Throwable) {
+        }
         bannerAdView?.destroy()
         bannerAdView = null
         super.onDestroy()
@@ -169,6 +202,7 @@ class MainActivity : AppCompatActivity() {
         sub = null
         catEditId = null
         catFormReturn = null
+        receiptNotice = false
         render()
     }
 
@@ -623,6 +657,9 @@ class MainActivity : AppCompatActivity() {
         const val TAB_ADD = 2
         const val TAB_STATS = 3
         const val TAB_SETTINGS = 4
+
+        /** 영수증 여러 장 일괄 검토 화면(sub 이름). */
+        const val SUB_RECEIPT_BATCH = "receipt_batch"
 
         /** 언어 선택지 — "" 은 시스템 기본. */
         val LANGUAGE_TAGS = listOf("", "ko", "en", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")

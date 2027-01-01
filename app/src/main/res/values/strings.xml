@@ -143,7 +143,7 @@
     <string name="settings_local_only">No login, bank link, or SMS access. Your entries stay on this device only.</string>
     <string name="settings_admob_notice">Ads appear only as a bottom banner, never full-screen on open. AdMob (Google) may use device IDs to serve ads.</string>
     <string name="settings_version">Version %1$s</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="contact_title">Contact &amp; app info</string>
     <string name="contact_operator_label">Operator</string>
     <string name="contact_operator_value">psdus</string>
@@ -179,6 +179,40 @@
     <string name="cat_allowance">Pocket money</string>
     <string name="cat_interest">Interest &amp; investment</string>
     <string name="cat_income_other">Other income</string>
+    <string name="receipt_scan_title">Scan receipt</string>
+    <string name="receipt_camera">Take photo</string>
+    <string name="receipt_gallery">Pick from album</string>
+    <string name="receipt_scanning">Reading receipt…</string>
+    <string name="receipt_loaded">Loaded from the receipt. Check and save.</string>
+    <string name="receipt_not_found">Couldn’t find the amount. Retake the photo or enter it manually.</string>
+    <string name="receipt_ocr_failed">Couldn’t read the receipt. Please try again.</string>
+    <string name="receipt_camera_unavailable">Can’t open the camera. Pick a photo from the album or enter it manually.</string>
+    <string name="receipt_camera_permission_title">Camera permission needed</string>
+    <string name="receipt_camera_permission_msg">Camera access is used only to photograph receipts and read the text on this device. Photos are never sent off the device. You can pick from the album or turn the permission on in Settings instead.</string>
+    <string name="receipt_permission_open_settings">Open settings</string>
+    <string name="receipt_batch_title">Register receipts</string>
+    <string name="receipt_batch_progress">Analyzing %1$d / %2$d…</string>
+    <string name="receipt_batch_analyzing">Reading your receipts</string>
+    <string name="receipt_batch_empty">No receipts recognized. Please pick photos from the album again.</string>
+    <string name="receipt_amount_missing">Amount not found</string>
+    <string name="receipt_no_merchant">No store name</string>
+    <string name="receipt_draft_failed_hint">Couldn’t read this one. Tap Edit to fill it in.</string>
+    <string name="receipt_edit">Edit</string>
+    <string name="receipt_edit_title">Edit receipt</string>
+    <string name="receipt_amount_hint">Amount</string>
+    <string name="receipt_memo_hint">Store · memo</string>
+    <string name="receipt_date_hint">Date (e.g. 2027-01-01)</string>
+    <string name="receipt_date_invalid">Check the date format (e.g. 2027-01-01).</string>
+    <string name="receipt_need_amount">Please check the amount.</string>
+    <string name="receipt_category">Category</string>
+    <string name="receipt_batch_total">Total %1$s</string>
+    <string name="receipt_batch_register">Register %1$d selected</string>
+    <string name="receipt_batch_registered">Registered %1$d!</string>
+    <string name="receipt_batch_none">Select receipts to register.</string>
+    <string name="receipt_batch_wait">Still analyzing. Please wait a moment.</string>
+    <string name="receipt_select_desc">Include receipt</string>
+    <string name="receipt_thumbnail_desc">Receipt photo</string>
+    <string name="receipt_remove_desc">Remove receipt</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/1749942078</string>
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/simple-budget/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/simple-budget/contact.html</string>

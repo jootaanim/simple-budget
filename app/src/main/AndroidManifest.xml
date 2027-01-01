@@ -6,9 +6,16 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Android 13+ 광고 ID(AD_ID) 사용 선언 — AdMob SDK가 사용한다. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- 카드 영수증 사진 촬영(온디바이스 OCR)에만 사용한다(런타임 권한 요청). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 카메라가 없는 기기에서도 설치는 가능(앨범 선택·직접 입력은 카메라 없이 동작). -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <!-- 문자(READ_SMS/RECEIVE_SMS)·알림 접근·연락처·위치 권한은 요청하지 않는다.
-         가계부 내역은 로그인 없이 기기 안에만 저장된다. -->
+         가계부 내역은 로그인 없이 기기 안에만 저장된다. 영수증 사진도 기기 밖으로 보내지 않는다. -->
 
     <application
         android:allowBackup="false"
@@ -36,6 +43,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 카메라로 찍은 영수증 사진을 캐시 폴더로 받기 위한 FileProvider (분석 직후 삭제) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 </manifest>

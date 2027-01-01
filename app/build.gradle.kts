@@ -35,8 +35,8 @@ android {
         applicationId = "com.jootaanim.budgetlog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
         // Google AdMob 앱 ID (초간단가계부 / Simple Budget Book, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
@@ -88,7 +88,7 @@ android {
             isIncludeAndroidResources = true
             all { test ->
                 test.jvmArgs("-Xmx1024m")
-                test.maxHeapSize = "2g"
+                test.maxHeapSize = System.getenv("TEST_MAX_HEAP") ?: "2g"
                 // 이 작업 환경(오프라인 캐시)에서만 적용되는 설정 — GitHub Actions 등 일반 환경에서는 건너뛴다.
                 val tmpDir = File("/workspace/tmp/jt")
                 if (tmpDir.isDirectory) test.systemProperty("java.io.tmpdir", tmpDir.absolutePath)
@@ -117,6 +117,11 @@ dependencies {
     implementation("androidx.browser:browser:1.8.0")
     // Google AdMob (하단 배너 광고) — Kotlin 2.1.21 호환 검증된 24.9.0
     implementation("com.google.android.gms:play-services-ads:24.9.0")
+    // 온디바이스 영수증 OCR — Google ML Kit Text Recognition (한국어 + 라틴, 번들 모델 · 무료 · 서버 전송 없음)
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    // ML Kit vision-common 이 요구하는 exifinterface 를 최신 캐시 버전으로 올린다(이미지 회전 처리).
+    implementation("androidx.exifinterface:exifinterface:1.3.2")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.6.1")

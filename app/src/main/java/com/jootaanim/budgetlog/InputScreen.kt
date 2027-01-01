@@ -90,6 +90,25 @@ internal fun MainActivity.buildInputScreen(): View {
     }
     col.addView(seg, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8f) })
 
+    // ── 영수증 스캔 (지출·수입 입력 시) — 카메라로 찍기 · 앨범에서 선택(여러 장)
+    if (inputType != TxType.TRANSFER) {
+        col.addView(
+            buildReceiptScanCard(),
+            LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8f) },
+        )
+        if (receiptNotice) {
+            col.addView(
+                styledText(getString(R.string.receipt_loaded), 12f, col(R.color.brand_deep), medium = true).apply {
+                    gravity = Gravity.CENTER
+                    background = rounded(col(R.color.brand_soft), 12f)
+                    setPadding(dp(10f), dp(7f), dp(10f), dp(7f))
+                    tag = "receipt_notice"
+                },
+                LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8f) },
+            )
+        }
+    }
+
     // ── 금액 표시
     val amountCard = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -273,6 +292,35 @@ internal fun MainActivity.buildInputScreen(): View {
     col.addView(save)
 
     return scroll
+}
+
+private fun MainActivity.buildReceiptScanCard(): View {
+    val card = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        background = cardBackground(16f)
+        setPadding(dp(12f), dp(6f), dp(8f), dp(6f))
+        tag = "receipt_scan_card"
+    }
+    card.addView(
+        styledText(getString(R.string.receipt_scan_title), 13f, col(R.color.text_primary), bold = true).apply {
+            tag = "receipt_scan_title"
+        },
+        LinearLayout.LayoutParams(0, WRAP, 1f),
+    )
+    val camera = pillButton(
+        getString(R.string.receipt_camera), col(R.color.brand_deep), col(R.color.brand_soft),
+        tag = "receipt_camera", heightDp = 30f, radiusDp = 12f, sizeSp = 11.5f, hPadDp = 9f,
+    )
+    camera.setOnClickListener { onReceiptCameraClick() }
+    card.addView(camera, LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(4f) })
+    val gallery = pillButton(
+        getString(R.string.receipt_gallery), col(R.color.text_secondary), col(R.color.fill),
+        tag = "receipt_gallery", heightDp = 30f, radiusDp = 12f, sizeSp = 11.5f, hPadDp = 9f,
+    )
+    gallery.setOnClickListener { onReceiptGalleryClick() }
+    card.addView(gallery, LinearLayout.LayoutParams(WRAP, WRAP))
+    return card
 }
 
 private fun MainActivity.shortDateKorean(d: LocalDate): String {
@@ -460,5 +508,6 @@ internal fun MainActivity.saveInput() {
     }
     inputDigits = ""
     inputMemo = ""
+    receiptNotice = false
     render()
 }

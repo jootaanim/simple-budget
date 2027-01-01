@@ -311,6 +311,7 @@ internal fun MainActivity.confirmClearAll() {
 
 internal fun MainActivity.buildSubScreen(name: String): View {
     return when (name) {
+        MainActivity.SUB_RECEIPT_BATCH -> buildReceiptBatchScreen()
         "recurring" -> buildRecurringListScreen()
         "recurring_new", "recurring_edit" -> buildRecurringFormScreen()
         "categories" -> buildCategoryListScreen()
