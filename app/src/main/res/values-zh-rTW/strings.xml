@@ -7,7 +7,6 @@
     <string name="tab_stats">統計</string>
     <string name="tab_settings">設定</string>
     <string name="header_tagline">3 秒記下一筆支出</string>
-    <string name="header_info_desc">聯絡我們・應用資訊</string>
     <string name="cal_income">收入</string>
     <string name="cal_expense">支出</string>
     <string name="cal_budget_left">預算餘額</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">已新增分類</string>
     <string name="settings_category_color">顏色</string>
     <string name="settings_category_delete_title">刪除分類</string>
-    <string name="settings_category_delete_msg">要刪除這個分類嗎？既有紀錄會顯示為「其他」。</string>
+    <string name="settings_category_delete_msg">要刪除這個分類嗎？既有紀錄會移到其他保留的分類。</string>
     <string name="settings_category_deleted">已刪除分類</string>
     <string name="settings_category_builtin">基本</string>
     <string name="settings_category_edit">編輯分類</string>
     <string name="settings_category_edited">已更新分類</string>
     <string name="settings_category_duplicate">已有相同名稱的分類</string>
-    <string name="settings_category_builtin_note">基本分類可以更改名稱與顏色，但無法刪除。</string>
     <string name="input_category_manage">編輯</string>
     <string name="input_category_add">＋新增</string>
     <string name="settings_section_data">資料</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">無需登入、銀行連結或簡訊權限，紀錄只儲存在本機。</string>
     <string name="settings_admob_notice">廣告只顯示於底部橫幅，開啟應用程式時沒有全螢幕廣告。AdMob（Google）可能使用裝置 ID 放送廣告。</string>
     <string name="settings_version">版本 %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">聯絡我們・應用資訊</string>
     <string name="contact_operator_label">營運者</string>
     <string name="contact_operator_value">psdus</string>
@@ -213,4 +211,14 @@
     <string name="receipt_select_desc">包含收據</string>
     <string name="receipt_thumbnail_desc">收據照片</string>
     <string name="receipt_remove_desc">刪除收據</string>
+    <string name="section_share_more">分享・更多</string>
+    <string name="btn_share_app">分享 App</string>
+    <string name="btn_dev_apps">查看開發者的其他 App</string>
+    <string name="share_app_tagline">3 秒記一筆的記帳本 — 行事曆・預算・統計</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">分享 App</string>
+    <string name="toast_share_app_failed">找不到可分享的 App</string>
+    <string name="toast_cant_open_browser">無法開啟瀏覽器</string>
+    <string name="settings_category_min_one">至少需保留一個分類</string>
+    <string name="settings_category_delete_note">刪除分類後，既有紀錄會移到其他保留的分類。</string>
 </resources>

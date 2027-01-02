@@ -30,6 +30,24 @@ internal fun MainActivity.buildSettingsScreen(): View {
     }
     scroll.addView(col, FrameLayout.LayoutParams(MATCH, WRAP))
 
+    // ── 앱 공유 · 더 보기 (가이드 14번 — 설정 제일 위, 헤더 바로 아래 첫 카드)
+    col.addView(sectionTitle(R.string.section_share_more))
+    val shareCard = sectionCard("settings_share_more_card")
+    shareCard.addView(
+        settingRow(
+            getString(R.string.btn_share_app), "",
+            "btn_share_app", "btn_share_app_value",
+        ) { shareApp() }
+    )
+    shareCard.addView(divider())
+    shareCard.addView(
+        settingRow(
+            getString(R.string.btn_dev_apps), "",
+            "btn_dev_apps", "btn_dev_apps_value",
+        ) { openMoreApps() }
+    )
+    col.addView(shareCard)
+
     // ── 예산
     col.addView(sectionTitle(R.string.settings_section_budget))
     val budgetCard = sectionCard("budget_card")
@@ -82,7 +100,6 @@ internal fun MainActivity.buildSettingsScreen(): View {
         settingRow(
             getString(R.string.settings_export_csv), "",
             "row_export_csv", "row_export_csv_value",
-            desc = getString(R.string.settings_export_csv_desc),
         ) { exportCsvClick() }
     )
     dataCard.addView(divider())
@@ -90,7 +107,6 @@ internal fun MainActivity.buildSettingsScreen(): View {
         settingRow(
             getString(R.string.settings_import_csv), "",
             "row_import_csv", "row_import_csv_value",
-            desc = getString(R.string.settings_import_csv_desc),
         ) { importCsvClick() }
     )
     dataCard.addView(divider())
@@ -751,20 +767,40 @@ internal fun MainActivity.buildCategoryListScreen(): View {
             row.addView(
                 styledText(categoryName(c), 15f, col(R.color.text_primary), medium = true).apply {
                     tag = "category_name_" + c.id
+                    maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END
                 },
-                LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(10f) }
+                LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(10f); rightMargin = dp(4f) }
             )
             if (builtIn) {
                 row.addView(
-                    styledText(getString(R.string.settings_category_builtin), 11f, col(R.color.text_muted)).apply {
-                        setPadding(dp(8f), dp(3f), dp(8f), dp(3f))
+                    styledText(getString(R.string.settings_category_builtin), 10.5f, col(R.color.text_muted)).apply {
+                        setPadding(dp(6f), dp(2f), dp(6f), dp(2f))
                         background = rounded(col(R.color.fill), 10f)
                     }
                 )
             }
+            // 기본 카테고리도 똑같이 이름 수정·삭제할 수 있도록 각 행에 버튼을 둔다.
             row.addView(
-                styledText("›", 19f, col(R.color.text_faint), bold = true),
+                pillButton(
+                    getString(R.string.list_edit), col(R.color.brand_deep), col(R.color.brand_soft),
+                    tag = "category_edit_" + c.id, heightDp = 30f, radiusDp = 12f, sizeSp = 12f, hPadDp = 9f,
+                ).apply {
+                    setOnClickListener { openCategoryEdit(c) }
+                },
                 LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(6f) }
+            )
+            val canDelete = store.canDeleteCategory(c.id)
+            row.addView(
+                pillButton(
+                    getString(R.string.btn_delete),
+                    if (canDelete) col(R.color.red_deep) else col(R.color.text_faint),
+                    if (canDelete) col(R.color.red_soft) else col(R.color.fill),
+                    tag = "category_delete_" + c.id, heightDp = 30f, radiusDp = 12f, sizeSp = 12f, hPadDp = 9f,
+                ).apply {
+                    setOnClickListener { onCategoryDeleteClick(c) }
+                },
+                LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(4f) }
             )
             card.addView(row)
         }
@@ -782,6 +818,14 @@ internal fun MainActivity.openCategoryEdit(c: Category) {
     openSub("category_edit")
 }
 
+internal fun MainActivity.onCategoryDeleteClick(c: Category) {
+    if (!store.canDeleteCategory(c.id)) {
+        toast(getString(R.string.settings_category_min_one))
+        return
+    }
+    confirmDeleteCategory(c)
+}
+
 internal fun MainActivity.confirmDeleteCategory(c: Category) {
     MaterialAlertDialogBuilder(this)
         .setTitle(R.string.settings_category_delete_title)
@@ -790,14 +834,16 @@ internal fun MainActivity.confirmDeleteCategory(c: Category) {
         .setPositiveButton(R.string.btn_delete) { _, _ ->
             if (store.deleteCategory(c.id)) {
                 if (inputCategoryId == c.id) {
-                    inputCategoryId = if (c.type == TxType.INCOME) "income_other" else "other"
+                    inputCategoryId = store.fallbackCategoryId(c.type)
                 }
                 if (recCategoryId == c.id) {
-                    recCategoryId = if (c.type == TxType.INCOME) "income_other" else "other"
+                    recCategoryId = store.fallbackCategoryId(c.type)
                 }
                 catEditId = null
                 toast(getString(R.string.settings_category_deleted))
                 openSub("categories")
+            } else {
+                toast(getString(R.string.settings_category_min_one))
             }
         }
         .show()
@@ -858,12 +904,12 @@ internal fun MainActivity.buildCategoryFormScreen(): View {
             seg.addView(tv)
         }
         col.addView(seg, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(10f) })
-    } else if (editingCategory?.builtInKey != null) {
+    } else if (editingCategory != null) {
         col.addView(
-            styledText(getString(R.string.settings_category_builtin_note), 12.5f, col(R.color.text_secondary)).apply {
+            styledText(getString(R.string.settings_category_delete_note), 12.5f, col(R.color.text_secondary)).apply {
                 setLineSpacing(dp(2f).toFloat(), 1f)
                 setPadding(dp(4f), 0, dp(4f), dp(10f))
-                tag = "cat_builtin_note"
+                tag = "cat_delete_note"
             }
         )
     }
@@ -914,14 +960,23 @@ internal fun MainActivity.buildCategoryFormScreen(): View {
     save.setOnClickListener { saveCategoryForm() }
     col.addView(save)
 
-    // 사용자 카테고리만 삭제 가능(기본 카테고리는 이름·색만 바꾼다).
-    if (editing && editingCategory != null && editingCategory.builtInKey == null) {
+    // 기본·사용자 카테고리 모두 삭제할 수 있다 — 같은 유형에 마지막 하나만 남으면 누를 수 없게 안내한다.
+    if (editing && editingCategory != null) {
+        val canDelete = store.canDeleteCategory(editingCategory.id)
         val del = pillButton(
-            getString(R.string.btn_delete), col(R.color.red_deep), col(R.color.red_soft),
+            getString(R.string.btn_delete),
+            if (canDelete) col(R.color.red_deep) else col(R.color.text_faint),
+            if (canDelete) col(R.color.red_soft) else col(R.color.fill),
             tag = "cat_delete", heightDp = 44f, radiusDp = 16f, sizeSp = 14f,
         )
         del.layoutParams = LinearLayout.LayoutParams(MATCH, dp(44f)).apply { topMargin = dp(8f) }
-        del.setOnClickListener { confirmDeleteCategory(editingCategory) }
+        del.setOnClickListener {
+            if (store.canDeleteCategory(editingCategory.id)) {
+                confirmDeleteCategory(editingCategory)
+            } else {
+                toast(getString(R.string.settings_category_min_one))
+            }
+        }
         col.addView(del)
     }
     return scroll

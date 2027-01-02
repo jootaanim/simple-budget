@@ -7,7 +7,6 @@
     <string name="tab_stats">통계</string>
     <string name="tab_settings">설정</string>
     <string name="header_tagline">3초 만에 적는 가계부</string>
-    <string name="header_info_desc">문의하기 · 앱 정보</string>
     <string name="cal_income">수입</string>
     <string name="cal_expense">지출</string>
     <string name="cal_budget_left">남은 예산</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">카테고리를 추가했어요</string>
     <string name="settings_category_color">색상</string>
     <string name="settings_category_delete_title">카테고리 삭제</string>
-    <string name="settings_category_delete_msg">이 카테고리를 삭제할까요? 기존 내역은 기타로 표시돼요.</string>
+    <string name="settings_category_delete_msg">이 카테고리를 삭제할까요? 기존 내역은 남은 카테고리로 옮겨져요.</string>
     <string name="settings_category_deleted">카테고리를 삭제했어요</string>
     <string name="settings_category_builtin">기본</string>
     <string name="settings_category_edit">카테고리 수정</string>
     <string name="settings_category_edited">카테고리를 수정했어요</string>
     <string name="settings_category_duplicate">같은 이름의 카테고리가 이미 있어요</string>
-    <string name="settings_category_builtin_note">기본 카테고리는 이름과 색상을 바꿀 수 있고 삭제는 할 수 없어요.</string>
     <string name="input_category_manage">편집</string>
     <string name="input_category_add">+ 추가</string>
     <string name="settings_section_data">데이터</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">로그인·은행 연동·문자 권한 없이 내역은 이 기기에만 저장돼요.</string>
     <string name="settings_admob_notice">광고는 하단 배너만 표시되고 앱을 열 때 전면광고는 없어요. AdMob(Google)이 광고 제공을 위해 기기 ID를 사용할 수 있어요.</string>
     <string name="settings_version">버전 %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">문의하기 · 앱 정보</string>
     <string name="contact_operator_label">운영자</string>
     <string name="contact_operator_value">psdus</string>
@@ -213,4 +211,14 @@
     <string name="receipt_select_desc">영수증 포함</string>
     <string name="receipt_thumbnail_desc">영수증 사진</string>
     <string name="receipt_remove_desc">영수증 삭제</string>
+    <string name="section_share_more">앱 공유 · 더 보기</string>
+    <string name="btn_share_app">앱 공유하기</string>
+    <string name="btn_dev_apps">개발자의 다른 앱 보기</string>
+    <string name="share_app_tagline">3초 만에 적는 가계부 — 달력·예산·통계</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">앱 공유하기</string>
+    <string name="toast_share_app_failed">공유할 앱을 찾을 수 없어요</string>
+    <string name="toast_cant_open_browser">브라우저를 열 수 없어요</string>
+    <string name="settings_category_min_one">카테고리는 최소 1개 남아야 해요</string>
+    <string name="settings_category_delete_note">삭제한 카테고리의 기존 내역은 남은 카테고리로 옮겨져요.</string>
 </resources>

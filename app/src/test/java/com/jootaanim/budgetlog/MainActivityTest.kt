@@ -660,11 +660,13 @@ class MainActivityTest {
         click(act.window.decorView, "tab_settings")
         click(act.window.decorView, "row_categories")
         assertNotNull(find(act.window.decorView, "category_row_food"))
-        // 기본 카테고리 행을 누르면 삭제가 아니라 이름·색 편집 화면이 열린다(삭제 버튼 없음).
+        // 기본 카테고리 행에도 이름·색 편집과 삭제 버튼이 있고, 행을 누르면 편집 화면이 열린다.
+        assertNotNull(find(act.window.decorView, "category_edit_food"))
+        assertNotNull(find(act.window.decorView, "category_delete_food"))
         click(act.window.decorView, "category_row_food")
         assertEquals("category_edit", act.sub)
-        assertNull(find(act.window.decorView, "cat_delete"))
-        assertNotNull(find(act.window.decorView, "cat_builtin_note"))
+        assertNotNull(find(act.window.decorView, "cat_delete"))
+        assertNotNull(find(act.window.decorView, "cat_delete_note"))
         click(act.window.decorView, "sub_back")
         assertEquals("categories", act.sub)
 
@@ -772,7 +774,9 @@ class MainActivityTest {
     @Test
     fun contactDialog_showsOperatorAndEmail_andCopies() {
         val act = launch()
-        click(act.window.decorView, "header_info")
+        // 가이드 15번 — 헤더의 i 버튼 대신 설정 탭의 '문의하기 · 앱 정보' 행에서 연다.
+        click(act.window.decorView, "tab_settings")
+        click(act.window.decorView, "row_contact")
         assertNotNull(ShadowDialog.getLatestDialog())
         val texts = textsOf(findInDialog("contact_content")!!)
         assertTrue(texts.contains("psdus"))

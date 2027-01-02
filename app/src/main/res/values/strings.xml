@@ -7,7 +7,6 @@
     <string name="tab_stats">Stats</string>
     <string name="tab_settings">Settings</string>
     <string name="header_tagline">Jot down spending in 3 seconds</string>
-    <string name="header_info_desc">Contact &amp; app info</string>
     <string name="cal_income">Income</string>
     <string name="cal_expense">Expense</string>
     <string name="cal_budget_left">Budget left</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">Category added</string>
     <string name="settings_category_color">Color</string>
     <string name="settings_category_delete_title">Delete category</string>
-    <string name="settings_category_delete_msg">Delete this category? Existing entries will show as Other.</string>
+    <string name="settings_category_delete_msg">Delete this category? Existing entries will move to a remaining category.</string>
     <string name="settings_category_deleted">Category deleted</string>
     <string name="settings_category_builtin">Basic</string>
     <string name="settings_category_edit">Edit category</string>
     <string name="settings_category_edited">Category updated</string>
     <string name="settings_category_duplicate">A category with this name already exists</string>
-    <string name="settings_category_builtin_note">Basic categories can be renamed or recolored, but not deleted.</string>
     <string name="input_category_manage">Edit</string>
     <string name="input_category_add">+ Add</string>
     <string name="settings_section_data">Data</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">No login, bank link, or SMS access. Your entries stay on this device only.</string>
     <string name="settings_admob_notice">Ads appear only as a bottom banner, never full-screen on open. AdMob (Google) may use device IDs to serve ads.</string>
     <string name="settings_version">Version %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">Contact &amp; app info</string>
     <string name="contact_operator_label">Operator</string>
     <string name="contact_operator_value">psdus</string>
@@ -216,4 +214,16 @@
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/1749942078</string>
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/simple-budget/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/simple-budget/contact.html</string>
+    <string name="section_share_more">Share &amp; more</string>
+    <string name="btn_share_app">Share app</string>
+    <string name="btn_dev_apps">See developer\'s other apps</string>
+    <string name="share_app_tagline">A 3-second budget book — calendar, budget and stats</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Share app</string>
+    <string name="toast_share_app_failed">No app available to share</string>
+    <string name="toast_cant_open_browser">Couldn’t open the browser</string>
+    <string name="settings_category_min_one">Keep at least one category</string>
+    <string name="settings_category_delete_note">Entries in a deleted category move to a remaining category.</string>
+    <string name="play_store_url" translatable="false">https://play.google.com/store/apps/details?id=com.jootaanim.budgetlog</string>
+    <string name="dev_page_url" translatable="false">https://jootaanim.github.io/</string>
 </resources>

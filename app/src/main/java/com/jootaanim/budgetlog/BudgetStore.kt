@@ -313,22 +313,47 @@ class BudgetStore(context: Context) {
         return true
     }
 
-    /** 사용자 카테고리 삭제 — 그 카테고리의 내역·반복은 '기타'로 옮긴다. 기본 카테고리는 지우지 않는다. */
+    /** 같은 유형(지출/수입)에 카테고리가 2개 이상 남아 있을 때만 삭제할 수 있다 — 최소 1개는 지킨다. */
+    fun canDeleteCategory(id: String): Boolean {
+        val c = categoryById(id) ?: return false
+        return categories.count { it.type == c.type } > 1
+    }
+
+    /**
+     * 삭제한 카테고리의 내역·반복을 옮길 대체 카테고리 id.
+     * 같은 유형의 '기타'(또는 '기타 수입')를 우선 고르고, 그것도 없으면 남은 같은 유형의 첫 카테고리를 고른다.
+     */
+    fun fallbackCategoryId(type: TxType, excludeId: String? = null): String {
+        val t = if (type == TxType.TRANSFER) TxType.EXPENSE else type
+        val pool = categories.filter { it.type == t && it.id != excludeId }
+        val preferred = if (t == TxType.INCOME) "income_other" else "other"
+        return (pool.firstOrNull { it.id == preferred } ?: pool.firstOrNull())?.id ?: ""
+    }
+
+    /**
+     * 카테고리 삭제 — 기본 카테고리도 사용자 카테고리와 똑같이 삭제할 수 있다.
+     * · 같은 유형에 마지막 하나만 남은 카테고리는 삭제하지 않는다(false) — 유형별 최소 1개 보호.
+     * · 삭제한 카테고리를 쓰던 내역·반복 내역은 같은 유형의 대체 카테고리로 옮겨 금액이 사라지지 않고
+     *   목록·통계·달력 어디서나 안전하게 보이게 한다(대체는 '기타' 우선, 없으면 남은 첫 카테고리).
+     * · 삭제 결과는 카테고리 목록과 함께 저장되므로 앱을 다시 열어도 기본 카테고리가 되살아나지 않는다.
+     */
     fun deleteCategory(id: String): Boolean {
         val c = categoryById(id) ?: return false
-        if (c.builtInKey != null) return false
+        if (!canDeleteCategory(id)) return false
+        val fallback = fallbackCategoryId(c.type, excludeId = id)
         categories.removeAll { it.id == id }
-        val fallback = if (c.type == TxType.INCOME) "income_other" else "other"
         var changed = false
-        for (i in transactions.indices) {
-            if (transactions[i].categoryId == id) {
-                transactions[i] = transactions[i].copy(categoryId = fallback)
-                changed = true
+        if (fallback.isNotEmpty()) {
+            for (i in transactions.indices) {
+                if (transactions[i].categoryId == id) {
+                    transactions[i] = transactions[i].copy(categoryId = fallback)
+                    changed = true
+                }
             }
-        }
-        for (i in recurring.indices) {
-            if (recurring[i].categoryId == id) {
-                recurring[i] = recurring[i].copy(categoryId = fallback)
+            for (i in recurring.indices) {
+                if (recurring[i].categoryId == id) {
+                    recurring[i] = recurring[i].copy(categoryId = fallback)
+                }
             }
         }
         if (changed) saveTransactions()
@@ -485,14 +510,18 @@ class BudgetStore(context: Context) {
             if (t.type != TxType.EXPENSE) continue
             sums[t.categoryId] = (sums[t.categoryId] ?: 0L) + t.amount
         }
-        val other = categoryById("other")
-        val out = ArrayList<Pair<Category, Long>>()
+        // 지워진 카테고리를 가리키는 내역이 남아 있어도 금액이 통계에서 빠지지 않게
+        // 같은 유형의 '기타' → 남은 지출 카테고리 순으로 안전하게 묶는다.
+        val merged = LinkedHashMap<String, Pair<Category, Long>>()
         for ((id, sum) in sums) {
-            val c = categoryById(id) ?: other ?: continue
-            out.add(c to sum)
+            val c = categoryById(id)
+                ?: categoryById("other")
+                ?: categories.firstOrNull { it.type == TxType.EXPENSE }
+                ?: continue
+            val prev = merged[c.id]
+            merged[c.id] = if (prev == null) c to sum else c to (prev.second + sum)
         }
-        out.sortByDescending { it.second }
-        return out
+        return merged.values.sortedByDescending { it.second }
     }
 
     // ───────────────────────── 반복 내역 ─────────────────────────
@@ -702,7 +731,8 @@ class BudgetStore(context: Context) {
             val created = addCategory(name, type, pool.size)
             return created.id
         }
-        return if (type == TxType.INCOME) "income_other" else "other"
+        // 이름이 비어 있으면 같은 유형의 '기타'(없으면 남은 첫 카테고리)로 붙인다.
+        return fallbackCategoryId(type)
     }
 
     private fun csvCell(value: String): String {

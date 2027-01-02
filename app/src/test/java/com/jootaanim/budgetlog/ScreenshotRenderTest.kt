@@ -26,7 +26,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/budget-store-v1.0.3/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
+ * 저장 위치: downloads/budget-store-v1.0.4/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
  *  01_calendar.png · 02_input.png · 03_stats.png · 04_settings.png
  *  05_input_categories.png · 06_categories_list.png · 07_category_edit.png · 08_category_add.png
  *  09_calendar_today_selected.png · 10_calendar_with_amounts.png (v1.0.3 달력 가운데 정렬)
@@ -45,7 +45,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/budget-store-v1.0.3/screenshots")
+                File("/workspace/downloads/budget-store-v1.0.4/screenshots")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
@@ -246,6 +246,11 @@ class ScreenshotRenderTest {
         val foodName = find(act.window.decorView, "category_name_food") as TextView
         assertTrue(salaryName.text.toString() == "월급")
         assertTrue(foodName.text.toString() == "밥값")
+        // v1.0.4 — 기본 카테고리 행에도 이름 수정·삭제 버튼이 보인다.
+        assertTrue(find(act.window.decorView, "category_edit_food") != null)
+        assertTrue(find(act.window.decorView, "category_delete_food") != null)
+        assertTrue(find(act.window.decorView, "category_edit_salary") != null)
+        assertTrue(find(act.window.decorView, "category_delete_salary") != null)
 
         // 07 항목 이름 변경 — 수입 '월급' 편집 화면
         find(act.window.decorView, "category_row_salary")!!.performClick()
@@ -254,7 +259,8 @@ class ScreenshotRenderTest {
         val edit = captureBase(act)
         save(edit, "07_category_edit.png")
         assertTrue((find(act.window.decorView, "cat_name") as EditText).text.toString() == "월급")
-        assertTrue(find(act.window.decorView, "cat_builtin_note") != null)
+        assertTrue(find(act.window.decorView, "cat_delete") != null)
+        assertTrue(find(act.window.decorView, "cat_delete_note") != null)
 
         // 08 항목 추가 — 입력 화면의 + 추가 로 연 수입 카테고리 추가 화면
         find(act.window.decorView, "sub_back")!!.performClick()
@@ -388,6 +394,51 @@ class ScreenshotRenderTest {
         val edited = captureBase(act)
         save(edited, "14_receipt_batch_review_edited.png")
         assertEquals("합계 62,500원", textOf(act, "batch_total"))
+        act.finish()
+    }
+
+    /** v1.0.4 — ① 설정 탭 맨 위(앱 공유·개발자의 다른 앱 보기 카드, 규칙 14·16) ② 기본 카테고리 수정·삭제 버튼이 보이는 관리 화면. */
+    @Test
+    fun renderV104SettingsTopAndCategoryDeleteScreens() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        idle()
+        val act = controller.get()
+        seed(act)
+        act.selectTab(MainActivity.TAB_SETTINGS)
+        idle()
+        layoutFull(act)
+        val settingsTop = captureBase(act)
+        save(settingsTop, "15_settings_top_v104.png")
+        assertTrue(find(act.window.decorView, "settings_share_more_card") != null)
+        assertTrue(find(act.window.decorView, "btn_share_app") != null)
+        assertTrue(find(act.window.decorView, "btn_dev_apps") != null)
+        assertTrue(find(act.window.decorView, "header_info") == null)
+
+        // 카테고리 관리 — 기본 카테고리 행마다 [수정] [삭제] 버튼이 보인다.
+        find(act.window.decorView, "row_categories")!!.performClick()
+        idle()
+        layoutFull(act)
+        val catList = captureBase(act)
+        save(catList, "16_categories_default_edit_delete.png")
+        assertTrue(find(act.window.decorView, "category_edit_food") != null)
+        assertTrue(find(act.window.decorView, "category_delete_food") != null)
+
+        // 기본 카테고리 편집 화면 — 삭제 버튼과 안내 문구.
+        find(act.window.decorView, "category_row_food")!!.performClick()
+        idle()
+        layoutFull(act)
+        val catEdit = captureBase(act)
+        save(catEdit, "17_category_edit_default_delete.png")
+        assertTrue(find(act.window.decorView, "cat_delete") != null)
+
+        // 기본 카테고리 삭제 후 — 삭제한 카테고리가 목록에서 사라진 화면.
+        act.store.deleteCategory("transport")
+        act.openSub("categories")
+        idle()
+        layoutFull(act)
+        val after = captureBase(act)
+        save(after, "18_categories_after_delete.png")
+        assertTrue(find(act.window.decorView, "category_row_transport") == null)
         act.finish()
     }
 

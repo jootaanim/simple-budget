@@ -113,9 +113,9 @@ class BrandingAndLocaleTest {
         }
         val extras = listOf(
             File(srcRoot, "README.md"),
-            File("/workspace/downloads/budget-store-v1.0.3/playstore_listings_10lang.json"),
-            File("/workspace/downloads/budget-store-v1.0.3/playstore_listings_10lang.md"),
-            File("/workspace/downloads/budget-store-v1.0.3/NOTES.md"),
+            File("/workspace/downloads/budget-store-v1.0.4/playstore_listings_10lang.json"),
+            File("/workspace/downloads/budget-store-v1.0.4/playstore_listings_10lang.md"),
+            File("/workspace/downloads/budget-store-v1.0.4/NOTES.md"),
         )
         for (f in extras) {
             if (f.isFile && containsBanned(f.readText(Charsets.UTF_8))) hits.add(f.path)
@@ -166,7 +166,7 @@ class BrandingAndLocaleTest {
             )) {
                 assertTrue("non-blank $tag $id", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.3", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.4", c.getString(R.string.app_version_label))
             if (tag != "en" && tag != "fr") { // 프랑스어 Calendrier 등은 영어와 철자가 다르지만 some 탭은 비슷할 수 있어 핵심만 확인
                 assertFalse("tab_calendar translated $tag", c.getString(R.string.tab_calendar) == "Calendar")
                 assertFalse("tab_add translated $tag", c.getString(R.string.tab_add) == "Add")
@@ -186,7 +186,7 @@ class BrandingAndLocaleTest {
     @Test
     fun localeXmlFiles_coverSameKeysAsDefault() {
         val res = resDir()
-        val untranslated = setOf("privacy_policy_url", "contact_url", "admob_banner_unit_id")
+        val untranslated = setOf("privacy_policy_url", "contact_url", "admob_banner_unit_id", "play_store_url", "dev_page_url")
         val defaultKeys = stringKeys(File(res, "values/strings.xml")) - untranslated
         assertTrue("default keys > 150", defaultKeys.size > 150)
         val dirs = listOf("values-ko", "values-ja", "values-zh-rTW", "values-es", "values-pt-rBR", "values-de", "values-fr", "values-in", "values-vi")

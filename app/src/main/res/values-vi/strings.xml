@@ -7,7 +7,6 @@
     <string name="tab_stats">Thống kê</string>
     <string name="tab_settings">Cài đặt</string>
     <string name="header_tagline">Ghi chi tiêu trong 3 giây</string>
-    <string name="header_info_desc">Liên hệ &amp; thông tin</string>
     <string name="cal_income">Thu nhập</string>
     <string name="cal_expense">Chi tiêu</string>
     <string name="cal_budget_left">Ngân sách còn lại</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">Đã thêm danh mục</string>
     <string name="settings_category_color">Màu</string>
     <string name="settings_category_delete_title">Xóa danh mục</string>
-    <string name="settings_category_delete_msg">Xóa danh mục này? Ghi chép cũ sẽ hiện là Khác.</string>
+    <string name="settings_category_delete_msg">Xóa danh mục này? Ghi chép cũ sẽ được chuyển sang danh mục khác.</string>
     <string name="settings_category_deleted">Đã xóa danh mục</string>
     <string name="settings_category_builtin">Cơ bản</string>
     <string name="settings_category_edit">Sửa danh mục</string>
     <string name="settings_category_edited">Đã cập nhật danh mục</string>
     <string name="settings_category_duplicate">Đã có danh mục cùng tên</string>
-    <string name="settings_category_builtin_note">Danh mục cơ bản có thể đổi tên hoặc đổi màu nhưng không thể xóa.</string>
     <string name="input_category_manage">Sửa</string>
     <string name="input_category_add">+ Thêm</string>
     <string name="settings_section_data">Dữ liệu</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">Không cần đăng nhập, liên kết ngân hàng hay quyền SMS. Ghi chép chỉ lưu trên thiết bị này.</string>
     <string name="settings_admob_notice">Quảng cáo chỉ hiển thị dạng banner dưới cùng, không có quảng cáo toàn màn hình khi mở. AdMob (Google) có thể dùng ID thiết bị để phục vụ quảng cáo.</string>
     <string name="settings_version">Phiên bản %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">Liên hệ &amp; thông tin</string>
     <string name="contact_operator_label">Nhà phát triển</string>
     <string name="contact_operator_value">psdus</string>
@@ -213,4 +211,14 @@
     <string name="receipt_select_desc">Bao gồm hóa đơn</string>
     <string name="receipt_thumbnail_desc">Ảnh hóa đơn</string>
     <string name="receipt_remove_desc">Xóa hóa đơn</string>
+    <string name="section_share_more">Chia sẻ &amp; thêm</string>
+    <string name="btn_share_app">Chia sẻ ứng dụng</string>
+    <string name="btn_dev_apps">Xem ứng dụng khác của nhà phát triển</string>
+    <string name="share_app_tagline">Sổ chi tiêu ghi trong 3 giây: lịch, ngân sách và thống kê</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Chia sẻ ứng dụng</string>
+    <string name="toast_share_app_failed">Không có ứng dụng nào để chia sẻ</string>
+    <string name="toast_cant_open_browser">Không thể mở trình duyệt</string>
+    <string name="settings_category_min_one">Cần giữ lại ít nhất một danh mục</string>
+    <string name="settings_category_delete_note">Ghi chép của danh mục đã xóa được chuyển sang danh mục khác.</string>
 </resources>

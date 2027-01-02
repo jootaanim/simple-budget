@@ -7,7 +7,6 @@
     <string name="tab_stats">Estadísticas</string>
     <string name="tab_settings">Ajustes</string>
     <string name="header_tagline">Anota tus gastos en 3 segundos</string>
-    <string name="header_info_desc">Contacto e información</string>
     <string name="cal_income">Ingresos</string>
     <string name="cal_expense">Gastos</string>
     <string name="cal_budget_left">Presupuesto restante</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">Categoría agregada</string>
     <string name="settings_category_color">Color</string>
     <string name="settings_category_delete_title">Eliminar categoría</string>
-    <string name="settings_category_delete_msg">¿Eliminar esta categoría? Los registros existentes pasarán a Otros.</string>
+    <string name="settings_category_delete_msg">¿Eliminar esta categoría? Los registros existentes pasarán a otra categoría.</string>
     <string name="settings_category_deleted">Categoría eliminada</string>
     <string name="settings_category_builtin">Básica</string>
     <string name="settings_category_edit">Editar categoría</string>
     <string name="settings_category_edited">Categoría actualizada</string>
     <string name="settings_category_duplicate">Ya existe una categoría con este nombre</string>
-    <string name="settings_category_builtin_note">Las categorías básicas se pueden renombrar o cambiar de color, pero no eliminar.</string>
     <string name="input_category_manage">Editar</string>
     <string name="input_category_add">+ Agregar</string>
     <string name="settings_section_data">Datos</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">Sin iniciar sesión, sin enlace bancario ni acceso a SMS. Tus registros solo están en este dispositivo.</string>
     <string name="settings_admob_notice">Los anuncios solo aparecen en un banner inferior, nunca a pantalla completa al abrir. AdMob (Google) puede usar identificadores del dispositivo para mostrar anuncios.</string>
     <string name="settings_version">Versión %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">Contacto e información</string>
     <string name="contact_operator_label">Operador</string>
     <string name="contact_operator_value">psdus</string>
@@ -213,4 +211,14 @@
     <string name="receipt_select_desc">Incluir recibo</string>
     <string name="receipt_thumbnail_desc">Foto del recibo</string>
     <string name="receipt_remove_desc">Quitar recibo</string>
+    <string name="section_share_more">Compartir y más</string>
+    <string name="btn_share_app">Compartir app</string>
+    <string name="btn_dev_apps">Ver otras apps del desarrollador</string>
+    <string name="share_app_tagline">Un libro de gastos en 3 segundos: calendario, presupuesto y estadísticas</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Compartir app</string>
+    <string name="toast_share_app_failed">No hay ninguna app disponible para compartir</string>
+    <string name="toast_cant_open_browser">No se pudo abrir el navegador</string>
+    <string name="settings_category_min_one">Debe quedar al menos una categoría</string>
+    <string name="settings_category_delete_note">Los registros de una categoría eliminada pasan a otra categoría.</string>
 </resources>

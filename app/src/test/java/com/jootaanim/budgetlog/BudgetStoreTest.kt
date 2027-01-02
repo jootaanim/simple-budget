@@ -444,8 +444,9 @@ class BudgetStoreTest {
     // ───────────── 카테고리 관리 ─────────────
 
     @Test
-    fun deleteCategory_movesTransactionsAndRecurringToOther_andProtectsBuiltIns() {
-        assertFalse("기본 카테고리는 삭제 불가", store.deleteCategory("food"))
+    fun deleteCategory_movesTransactionsAndRecurringToOther_andDeletesBuiltIns() {
+        // v1.0.4 — 기본 카테고리도 삭제할 수 있다(같은 유형에 다른 카테고리가 남아 있을 때).
+        assertTrue("기본 카테고리 삭제 가능", store.canDeleteCategory("food"))
         val custom = store.addCategory("반려동물", TxType.EXPENSE, 3)
         assertEquals("반려동물", custom.name)
         assertNull(custom.builtInKey)
@@ -471,6 +472,10 @@ class BudgetStoreTest {
         assertTrue(again.deleteCategory(inc.id))
         assertEquals("income_other", again.transactions.first { it.type == TxType.INCOME }.categoryId)
         assertFalse(again.deleteCategory("not-a-category"))
+        // 기본 카테고리 삭제도 저장돼 다시 열어도 되살아나지 않는다.
+        assertTrue(again.deleteCategory("food"))
+        assertNull(again.categoryById("food"))
+        assertNull(BudgetStore(ctx).categoryById("food"))
     }
 
     @Test

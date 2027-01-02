@@ -7,7 +7,6 @@
     <string name="tab_stats">Statistik</string>
     <string name="tab_settings">Einstellungen</string>
     <string name="header_tagline">Ausgaben in 3 Sekunden notieren</string>
-    <string name="header_info_desc">Kontakt &amp; App-Info</string>
     <string name="cal_income">Einnahmen</string>
     <string name="cal_expense">Ausgaben</string>
     <string name="cal_budget_left">Restbudget</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">Kategorie hinzugefügt</string>
     <string name="settings_category_color">Farbe</string>
     <string name="settings_category_delete_title">Kategorie löschen</string>
-    <string name="settings_category_delete_msg">Diese Kategorie löschen? Bestehende Einträge erscheinen unter Sonstiges.</string>
+    <string name="settings_category_delete_msg">Diese Kategorie löschen? Bestehende Einträge werden in eine andere Kategorie verschoben.</string>
     <string name="settings_category_deleted">Kategorie gelöscht</string>
     <string name="settings_category_builtin">Standard</string>
     <string name="settings_category_edit">Kategorie bearbeiten</string>
     <string name="settings_category_edited">Kategorie aktualisiert</string>
     <string name="settings_category_duplicate">Eine Kategorie mit diesem Namen gibt es bereits</string>
-    <string name="settings_category_builtin_note">Standardkategorien können umbenannt oder umgefärbt, aber nicht gelöscht werden.</string>
     <string name="input_category_manage">Bearbeiten</string>
     <string name="input_category_add">+ Hinzufügen</string>
     <string name="settings_section_data">Daten</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">Kein Login, keine Bankanbindung, kein SMS-Zugriff. Ihre Einträge bleiben nur auf diesem Gerät.</string>
     <string name="settings_admob_notice">Anzeigen erscheinen nur als unteres Banner, nie im Vollbild beim Öffnen. AdMob (Google) kann Geräte-IDs zur Anzeige nutzen.</string>
     <string name="settings_version">Version %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">Kontakt &amp; App-Info</string>
     <string name="contact_operator_label">Betreiber</string>
     <string name="contact_operator_value">psdus</string>
@@ -213,4 +211,14 @@
     <string name="receipt_select_desc">Beleg einbeziehen</string>
     <string name="receipt_thumbnail_desc">Belegfoto</string>
     <string name="receipt_remove_desc">Beleg entfernen</string>
+    <string name="section_share_more">Teilen &amp; mehr</string>
+    <string name="btn_share_app">App teilen</string>
+    <string name="btn_dev_apps">Andere Apps des Entwicklers ansehen</string>
+    <string name="share_app_tagline">Ein Haushaltsbuch in 3 Sekunden: Kalender, Budget und Statistik</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">App teilen</string>
+    <string name="toast_share_app_failed">Keine App zum Teilen gefunden</string>
+    <string name="toast_cant_open_browser">Browser konnte nicht geöffnet werden</string>
+    <string name="settings_category_min_one">Mindestens eine Kategorie muss bleiben</string>
+    <string name="settings_category_delete_note">Einträge einer gelöschten Kategorie werden in eine andere Kategorie verschoben.</string>
 </resources>

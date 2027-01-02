@@ -126,8 +126,13 @@ class CategoryEditTest {
         // 카테고리별 지출 합계에도 바뀐 이름으로 나온다.
         val breakdown = again.categoryBreakdown(again.transactions)
         assertEquals("밥값", again.displayName(breakdown.first { it.first.id == "food" }.first))
-        // 기본 카테고리는 이름을 바꿔도 삭제되지는 않는다.
-        assertFalse(again.deleteCategory("food"))
+        // 기본 카테고리도 다른 카테고리가 남아 있으면 삭제할 수 있다(최소 1개 보호).
+        assertTrue(again.canDeleteCategory("food"))
+        assertTrue(again.deleteCategory("food"))
+        assertNull(again.categoryById("food"))
+        // 삭제한 카테고리의 내역은 '기타'로 옮겨져 금액이 그대로 남는다.
+        assertEquals("other", again.transactions.first { it.id == "t1" }.categoryId)
+        assertEquals(12_500L, again.totalExpense(again.transactions))
         // 다른 기본 카테고리는 그대로.
         assertEquals("교통", again.displayName(again.categoryById("transport")))
     }
@@ -299,10 +304,11 @@ class CategoryEditTest {
         click(act.window.decorView, "category_row_food")
         assertEquals("category_edit", act.sub)
         assertEquals("식비", (find(act.window.decorView, "cat_name") as EditText).text.toString())
-        // 편집 화면에는 유형 선택이 없고, 기본 카테고리는 삭제 버튼이 없다.
+        // 편집 화면에는 유형 선택이 없고, 기본 카테고리도 삭제 버튼이 있다.
         assertNull(find(act.window.decorView, "cat_type_income"))
-        assertNull(find(act.window.decorView, "cat_delete"))
-        assertNotNull(find(act.window.decorView, "cat_builtin_note"))
+        assertNotNull(find(act.window.decorView, "cat_delete"))
+        assertNotNull(find(act.window.decorView, "cat_delete_note"))
+        assertNull(find(act.window.decorView, "cat_builtin_note"))
 
         (find(act.window.decorView, "cat_name") as EditText).setText("밥값")
         idle()
@@ -453,5 +459,215 @@ class CategoryEditTest {
         click(second.window.decorView, "tab_settings")
         click(second.window.decorView, "row_categories")
         assertEquals("세뱃돈", textOf(second, "category_name_allowance"))
+    }
+
+    // ───────────── v1.0.4: 기본 카테고리 삭제 ─────────────
+
+    @Test
+    fun deleteBuiltIn_expenseAndIncome_persists_andMovesEntriesToFallback() {
+        val store = BudgetStore(ctx)
+        store.addTransaction(
+            Transaction(
+                id = "t1", type = TxType.EXPENSE, amount = 12_500, categoryId = "food",
+                method = "card", memo = "점심", date = "2026-12-31", createdAt = 1L,
+            )
+        )
+        store.addTransaction(
+            Transaction(
+                id = "t2", type = TxType.INCOME, amount = 3_000_000, categoryId = "salary",
+                method = "account", memo = "급여", date = "2026-12-31", createdAt = 2L,
+            )
+        )
+        store.upsertRecurring(
+            Recurring(
+                id = "rc1", type = TxType.EXPENSE, amount = 50_000, categoryId = "transport",
+                method = "card", memo = "버스 정기권", dayOfMonth = 5, startDate = "2026-12-01",
+            )
+        )
+
+        assertTrue(store.deleteCategory("food"))
+        assertTrue(store.deleteCategory("salary"))
+        assertTrue(store.deleteCategory("transport"))
+        assertEquals(13, store.categories.size)
+        // 삭제한 카테고리를 쓰던 내역·반복은 같은 유형의 '기타'로 옮겨져 금액이 그대로 남는다.
+        assertEquals("other", store.transactions.first { it.id == "t1" }.categoryId)
+        assertEquals("income_other", store.transactions.first { it.id == "t2" }.categoryId)
+        assertEquals("other", store.recurring.single().categoryId)
+        assertEquals(12_500L, store.totalExpense(store.transactions))
+        assertEquals(3_000_000L, store.totalIncome(store.transactions))
+
+        // 저장돼서 앱을 다시 열어도 삭제한 기본 카테고리가 되살아나지 않는다.
+        val again = BudgetStore(ctx)
+        assertNull(again.categoryById("food"))
+        assertNull(again.categoryById("salary"))
+        assertNull(again.categoryById("transport"))
+        assertEquals(13, again.categories.size)
+        assertEquals(9, again.categoriesOf(TxType.EXPENSE).size)
+        assertEquals(4, again.categoriesOf(TxType.INCOME).size)
+        // 남은 카테고리의 이름·다른 기본 카테고리는 그대로다.
+        assertEquals("주거·통신", again.displayName(again.categoryById("housing")))
+        assertTrue(again.renameCategory("side", "급여2"))
+        assertEquals("급여2", again.displayName(again.categoryById("side")))
+    }
+
+    @Test
+    fun deleteCategory_protectsMinimumOnePerType() {
+        val store = BudgetStore(ctx)
+        // 지출 카테고리를 '기타'(other) 하나만 남을 때까지 모두 지운다.
+        for (c in store.categoriesOf(TxType.EXPENSE).filter { it.id != "other" }) {
+            assertTrue("삭제 가능: ${c.id}", store.deleteCategory(c.id))
+        }
+        assertEquals(listOf("other"), store.categoriesOf(TxType.EXPENSE).map { it.id })
+        // 마지막 지출 카테고리는 삭제할 수 없다 — 최소 1개 보호.
+        assertFalse(store.canDeleteCategory("other"))
+        assertFalse(store.deleteCategory("other"))
+        assertEquals(1, store.categoriesOf(TxType.EXPENSE).size)
+        // 수입 카테고리는 그대로 남아 있고 여전히 삭제할 수 있다(유형별 최소 1개).
+        assertEquals(5, store.categoriesOf(TxType.INCOME).size)
+        assertTrue(store.canDeleteCategory("salary"))
+        assertTrue(store.deleteCategory("salary"))
+        assertTrue(store.deleteCategory("side"))
+        assertTrue(store.deleteCategory("allowance"))
+        assertTrue(store.deleteCategory("interest"))
+        assertEquals(listOf("income_other"), store.categoriesOf(TxType.INCOME).map { it.id })
+        assertFalse(store.canDeleteCategory("income_other"))
+        assertFalse(store.deleteCategory("income_other"))
+        // 삭제 불가 상태에서도 저장소는 그대로다.
+        val again = BudgetStore(ctx)
+        assertEquals(listOf("other"), again.categoriesOf(TxType.EXPENSE).map { it.id })
+        assertEquals(listOf("income_other"), again.categoriesOf(TxType.INCOME).map { it.id })
+    }
+
+    @Test
+    fun deleteBuiltInOther_movesEntriesToRemainingCategory_andNeverLosesAmounts() {
+        val store = BudgetStore(ctx)
+        store.addTransaction(
+            Transaction(
+                id = "t1", type = TxType.EXPENSE, amount = 7_000, categoryId = "other",
+                method = "card", memo = "기타 지출", date = "2026-12-31", createdAt = 1L,
+            )
+        )
+        store.addTransaction(
+            Transaction(
+                id = "t2", type = TxType.EXPENSE, amount = 3_000, categoryId = "other",
+                method = "cash", memo = "기타 현금", date = "2026-12-31", createdAt = 2L,
+            )
+        )
+        assertTrue(store.deleteCategory("other"))
+        assertNull(store.categoryById("other"))
+        // '기타'가 사라지면 남은 같은 유형의 첫 카테고리로 옮겨진다.
+        val remaining = store.categoriesOf(TxType.EXPENSE).map { it.id }
+        assertEquals("food", remaining.first())
+        assertTrue(remaining.contains(store.transactions.first { it.id == "t1" }.categoryId))
+        assertEquals(10_000L, store.totalExpense(store.transactions))
+        // 이제 'food'를 지워도 남은 카테고리(교통)로 옮겨져 금액이 그대로다.
+        assertTrue(store.deleteCategory("food"))
+        assertEquals("transport", store.transactions.first { it.id == "t1" }.categoryId)
+        assertEquals(10_000L, store.totalExpense(store.transactions))
+        // 통계(카테고리별 합계)에도 두 건이 합쳐져 빠짐없이 나온다.
+        val breakdown = store.categoryBreakdown(store.transactions)
+        assertEquals(10_000L, breakdown.sumOf { it.second })
+        assertEquals("transport", breakdown.single().first.id)
+    }
+
+    @Test
+    fun categoryBreakdown_orphanTransactions_staySafelyVisible() {
+        val store = BudgetStore(ctx)
+        store.addTransaction(
+            Transaction(
+                id = "orphan", type = TxType.EXPENSE, amount = 4_000, categoryId = "ghost",
+                method = "card", memo = "지워진 카테고리", date = "2026-12-31", createdAt = 1L,
+            )
+        )
+        // 존재하지 않는 카테고리를 가리켜도 금액이 사라지지 않고 '기타'로 묶인다.
+        val first = store.categoryBreakdown(store.transactions)
+        assertEquals("other", first.single().first.id)
+        assertEquals(4_000L, first.single().second)
+        // '기타'까지 지워진 상태여도 남은 지출 카테고리로 안전하게 묶인다.
+        assertTrue(store.deleteCategory("other"))
+        val second = store.categoryBreakdown(store.transactions)
+        assertEquals(1, second.size)
+        assertEquals(4_000L, second.single().second)
+        assertTrue(second.single().first.id in store.categoriesOf(TxType.EXPENSE).map { it.id })
+        // 내역 이름을 찾을 때도 크래시하지 않고 안전한 이름을 돌려준다.
+        assertEquals("", store.displayName(store.categoryById("ghost")))
+    }
+
+    @Test
+    fun categoryList_showsEditAndDeleteButtonsOnDefaultRows_andDeletesWithConfirm() {
+        val act = launch()
+        addTx(act, TxType.EXPENSE, 12_500, "food", LocalDate.now().toString(), "점심")
+        click(act.window.decorView, "tab_settings")
+        click(act.window.decorView, "row_categories")
+        assertEquals("categories", act.sub)
+
+        // 기본 카테고리 행에도 이름 수정·삭제 버튼이 눈에 보이게 있다.
+        for (id in listOf("food", "transport", "housing", "salary", "income_other")) {
+            val editBtn = find(act.window.decorView, "category_edit_$id")
+            val delBtn = find(act.window.decorView, "category_delete_$id")
+            assertNotNull("수정 버튼 $id", editBtn)
+            assertNotNull("삭제 버튼 $id", delBtn)
+            assertEquals("수정", (editBtn as TextView).text.toString())
+            assertEquals("삭제", (delBtn as TextView).text.toString())
+            assertTrue(delBtn.isClickable)
+        }
+
+        // 기본 카테고리 '식비' 삭제 — 확인 다이얼로그 후 목록·저장소에서 사라지고 내역은 '기타'로 이동한다.
+        click(act.window.decorView, "category_delete_food")
+        assertNotNull(ShadowDialog.getLatestDialog())
+        (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        idle()
+        assertEquals("카테고리를 삭제했어요", lastToast())
+        assertEquals("categories", act.sub)
+        assertNull(act.store.categoryById("food"))
+        assertNull(find(act.window.decorView, "category_row_food"))
+        assertEquals("other", act.store.transactions.single().categoryId)
+        assertEquals(12_500L, act.store.totalExpense(act.store.transactions))
+        assertEquals(15, act.store.categories.size)
+        // 다시 열어도 삭제한 기본 카테고리가 되살아나지 않는다.
+        assertNull(BudgetStore(ctx).categoryById("food"))
+
+        // 수정 버튼을 누르면 편집 화면이 열린다(행 전체를 눌러도 열린다).
+        click(act.window.decorView, "category_edit_transport")
+        assertEquals("category_edit", act.sub)
+        assertNotNull(find(act.window.decorView, "cat_delete"))
+        assertNotNull(find(act.window.decorView, "cat_delete_note"))
+    }
+
+    @Test
+    fun defaultCategoryEditScreen_hasDeleteButton_andDeleteShowsMinOneToastOnLast() {
+        val act = launch()
+        click(act.window.decorView, "tab_settings")
+        click(act.window.decorView, "row_categories")
+        click(act.window.decorView, "category_row_salary")
+        assertEquals("category_edit", act.sub)
+        assertEquals("급여", (find(act.window.decorView, "cat_name") as EditText).text.toString())
+        val del = find(act.window.decorView, "cat_delete")
+        assertNotNull("기본 카테고리 편집 화면에 삭제 버튼", del)
+        del!!.performClick()
+        idle()
+        assertNotNull(ShadowDialog.getLatestDialog())
+        (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        idle()
+        assertEquals("카테고리를 삭제했어요", lastToast())
+        assertNull(act.store.categoryById("salary"))
+        assertEquals(15, act.store.categories.size)
+        assertNull(find(act.window.decorView, "category_row_salary"))
+
+        // 지출 카테고리를 '기타' 하나만 남긴 뒤에는 삭제 버튼이 잠기고 안내만 띄운다.
+        for (c in act.store.categoriesOf(TxType.EXPENSE).filter { it.id != "other" }) {
+            act.store.deleteCategory(c.id)
+        }
+        act.openSub("categories")
+        idle()
+        click(act.window.decorView, "category_delete_other")
+        assertEquals("카테고리는 최소 1개 남아야 해요", lastToast())
+        assertNotNull(act.store.categoryById("other"))
+        click(act.window.decorView, "category_row_other")
+        assertEquals("category_edit", act.sub)
+        click(act.window.decorView, "cat_delete")
+        assertEquals("카테고리는 최소 1개 남아야 해요", lastToast())
+        assertNotNull(act.store.categoryById("other"))
+        assertEquals(1, act.store.categoriesOf(TxType.EXPENSE).size)
     }
 }

@@ -7,7 +7,6 @@
     <string name="tab_stats">統計</string>
     <string name="tab_settings">設定</string>
     <string name="header_tagline">3秒で書ける家計簿</string>
-    <string name="header_info_desc">お問い合わせ・アプリ情報</string>
     <string name="cal_income">収入</string>
     <string name="cal_expense">支出</string>
     <string name="cal_budget_left">残り予算</string>
@@ -105,13 +104,12 @@
     <string name="settings_category_saved">カテゴリを追加しました</string>
     <string name="settings_category_color">色</string>
     <string name="settings_category_delete_title">カテゴリを削除</string>
-    <string name="settings_category_delete_msg">このカテゴリを削除しますか？既存の記録は「その他」と表示されます。</string>
+    <string name="settings_category_delete_msg">このカテゴリを削除しますか？既存の記録は残っているカテゴリに移動します。</string>
     <string name="settings_category_deleted">カテゴリを削除しました</string>
     <string name="settings_category_builtin">基本</string>
     <string name="settings_category_edit">カテゴリを編集</string>
     <string name="settings_category_edited">カテゴリを更新しました</string>
     <string name="settings_category_duplicate">同じ名前のカテゴリがすでにあります</string>
-    <string name="settings_category_builtin_note">基本カテゴリは名前や色を変えられますが、削除はできません。</string>
     <string name="input_category_manage">編集</string>
     <string name="input_category_add">＋追加</string>
     <string name="settings_section_data">データ</string>
@@ -143,7 +141,7 @@
     <string name="settings_local_only">ログイン・銀行連携・SMS権限はなく、記録はこの端末だけに保存されます。</string>
     <string name="settings_admob_notice">広告は下部バナーのみで、起動時の全画面広告はありません。AdMob（Google）が広告配信に端末IDを使う場合があります。</string>
     <string name="settings_version">バージョン %1$s</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="contact_title">お問い合わせ・アプリ情報</string>
     <string name="contact_operator_label">運営者</string>
     <string name="contact_operator_value">psdus</string>
@@ -213,4 +211,14 @@
     <string name="receipt_select_desc">レシートを含める</string>
     <string name="receipt_thumbnail_desc">レシート写真</string>
     <string name="receipt_remove_desc">レシートを削除</string>
+    <string name="section_share_more">共有・その他</string>
+    <string name="btn_share_app">アプリを共有</string>
+    <string name="btn_dev_apps">開発者のほかのアプリを見る</string>
+    <string name="share_app_tagline">3秒で記録できる家計簿 — カレンダー・予算・統計</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">アプリを共有</string>
+    <string name="toast_share_app_failed">共有できるアプリが見つかりませんでした</string>
+    <string name="toast_cant_open_browser">ブラウザを開けませんでした</string>
+    <string name="settings_category_min_one">カテゴリは最低1つ残す必要があります</string>
+    <string name="settings_category_delete_note">削除したカテゴリの記録は、残っているカテゴリに移動します。</string>
 </resources>
