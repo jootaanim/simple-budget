@@ -331,7 +331,7 @@ class ReceiptScanTest {
         val privacy = File(root, "docs/privacy-policy.html").readText(Charsets.UTF_8)
         assertTrue("개인정보처리방침 CAMERA 명시", privacy.contains("CAMERA"))
         assertTrue("온디바이스 · 기기 밖 전송 없음 명시", privacy.contains("기기 밖으로 전송되지 않"))
-        assertTrue("시행일·버전 갱신", privacy.contains("버전 1.0.3"))
+        assertTrue("시행일·버전 갱신", privacy.contains("버전 1.0.4"))
 
         val gradle = File(root, "app/build.gradle.kts").readText(Charsets.UTF_8)
         assertTrue(gradle.contains("com.google.mlkit:text-recognition-korean:16.0.1"))
