@@ -14,7 +14,9 @@ RES = os.path.join(ROOT, "app", "src", "main", "res")
 ADMOB_BANNER_UNIT_ID = "ca-app-pub-4656291081553950/1749942078"
 PRIVACY_URL = "https://jootaanim.github.io/simple-budget/privacy-policy.html"
 CONTACT_URL = "https://jootaanim.github.io/simple-budget/contact.html"
-VERSION_LABEL = "v1.0.3"
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.jootaanim.budgetlog"
+DEV_PAGE_URL = "https://jootaanim.github.io/"
+VERSION_LABEL = "v1.0.4"
 
 LANGS = [
     ("values", 0),          # en (default)
@@ -51,8 +53,6 @@ k("tab_settings", "Settings", "설정", "設定", "設定", "Ajustes", "Configur
 k("header_tagline", "Jot down spending in 3 seconds", "3초 만에 적는 가계부", "3秒で書ける家計簿", "3 秒記下一筆支出",
   "Anota tus gastos en 3 segundos", "Anote seus gastos em 3 segundos", "Ausgaben in 3 Sekunden notieren",
   "Notez vos dépenses en 3 secondes", "Catat pengeluaran dalam 3 detik", "Ghi chi tiêu trong 3 giây")
-k("header_info_desc", "Contact & app info", "문의하기 · 앱 정보", "お問い合わせ・アプリ情報", "聯絡我們・應用資訊",
-  "Contacto e información", "Contato e informações", "Kontakt & App-Info", "Contact et infos", "Kontak & info aplikasi", "Liên hệ & thông tin")
 
 # ───────────── 달력 탭 ─────────────
 k("cal_income", "Income", "수입", "収入", "收入", "Ingresos", "Receitas", "Einnahmen", "Revenus", "Pemasukan", "Thu nhập")
@@ -192,14 +192,12 @@ k("settings_category_name_empty", "Enter a name", "이름을 입력해 주세요
 k("settings_category_saved", "Category added", "카테고리를 추가했어요", "カテゴリを追加しました", "已新增分類", "Categoría agregada", "Categoria adicionada", "Kategorie hinzugefügt", "Catégorie ajoutée", "Kategori ditambahkan", "Đã thêm danh mục")
 k("settings_category_color", "Color", "색상", "色", "顏色", "Color", "Cor", "Farbe", "Couleur", "Warna", "Màu")
 k("settings_category_delete_title", "Delete category", "카테고리 삭제", "カテゴリを削除", "刪除分類", "Eliminar categoría", "Excluir categoria", "Kategorie löschen", "Supprimer la catégorie", "Hapus kategori", "Xóa danh mục")
-k("settings_category_delete_msg", "Delete this category? Existing entries will show as Other.", "이 카테고리를 삭제할까요? 기존 내역은 기타로 표시돼요.", "このカテゴリを削除しますか？既存の記録は「その他」と表示されます。", "要刪除這個分類嗎？既有紀錄會顯示為「其他」。",
-  "¿Eliminar esta categoría? Los registros existentes pasarán a Otros.", "Excluir esta categoria? Os registros existentes vão aparecer como Outros.", "Diese Kategorie löschen? Bestehende Einträge erscheinen unter Sonstiges.", "Supprimer cette catégorie ? Les entrées existantes apparaîtront en Autre.", "Hapus kategori ini? Catatan lama akan tampil sebagai Lainnya.", "Xóa danh mục này? Ghi chép cũ sẽ hiện là Khác.")
+k("settings_category_delete_msg", "Delete this category? Existing entries will move to a remaining category.", "이 카테고리를 삭제할까요? 기존 내역은 남은 카테고리로 옮겨져요.", "このカテゴリを削除しますか？既存の記録は残っているカテゴリに移動します。", "要刪除這個分類嗎？既有紀錄會移到其他保留的分類。", "¿Eliminar esta categoría? Los registros existentes pasarán a otra categoría.", "Excluir esta categoria? Os registros existentes vão para outra categoria.", "Diese Kategorie löschen? Bestehende Einträge werden in eine andere Kategorie verschoben.", "Supprimer cette catégorie ? Les entrées existantes seront déplacées vers une autre catégorie.", "Hapus kategori ini? Catatan lama akan dipindahkan ke kategori lain.", "Xóa danh mục này? Ghi chép cũ sẽ được chuyển sang danh mục khác.")
 k("settings_category_deleted", "Category deleted", "카테고리를 삭제했어요", "カテゴリを削除しました", "已刪除分類", "Categoría eliminada", "Categoria excluída", "Kategorie gelöscht", "Catégorie supprimée", "Kategori dihapus", "Đã xóa danh mục")
 k("settings_category_builtin", "Basic", "기본", "基本", "基本", "Básica", "Básica", "Standard", "De base", "Dasar", "Cơ bản")
 k("settings_category_edit", "Edit category", "카테고리 수정", "カテゴリを編集", "編輯分類", "Editar categoría", "Editar categoria", "Kategorie bearbeiten", "Modifier la catégorie", "Ubah kategori", "Sửa danh mục")
 k("settings_category_edited", "Category updated", "카테고리를 수정했어요", "カテゴリを更新しました", "已更新分類", "Categoría actualizada", "Categoria atualizada", "Kategorie aktualisiert", "Catégorie mise à jour", "Kategori diperbarui", "Đã cập nhật danh mục")
 k("settings_category_duplicate", "A category with this name already exists", "같은 이름의 카테고리가 이미 있어요", "同じ名前のカテゴリがすでにあります", "已有相同名稱的分類", "Ya existe una categoría con este nombre", "Já existe uma categoria com esse nome", "Eine Kategorie mit diesem Namen gibt es bereits", "Une catégorie porte déjà ce nom", "Kategori dengan nama ini sudah ada", "Đã có danh mục cùng tên")
-k("settings_category_builtin_note", "Basic categories can be renamed or recolored, but not deleted.", "기본 카테고리는 이름과 색상을 바꿀 수 있고 삭제는 할 수 없어요.", "基本カテゴリは名前や色を変えられますが、削除はできません。", "基本分類可以更改名稱與顏色，但無法刪除。", "Las categorías básicas se pueden renombrar o cambiar de color, pero no eliminar.", "As categorias básicas podem ser renomeadas ou ter a cor alterada, mas não excluídas.", "Standardkategorien können umbenannt oder umgefärbt, aber nicht gelöscht werden.", "Les catégories de base peuvent être renommées ou recolorées, mais pas supprimées.", "Kategori dasar bisa diganti nama atau warnanya, tetapi tidak bisa dihapus.", "Danh mục cơ bản có thể đổi tên hoặc đổi màu nhưng không thể xóa.")
 k("input_category_manage", "Edit", "편집", "編集", "編輯", "Editar", "Editar", "Bearbeiten", "Modifier", "Ubah", "Sửa")
 k("input_category_add", "+ Add", "+ 추가", "＋追加", "＋新增", "+ Agregar", "+ Adicionar", "+ Hinzufügen", "+ Ajouter", "+ Tambah", "+ Thêm")
 
@@ -320,11 +318,24 @@ k("receipt_select_desc", "Include receipt", "영수증 포함", "レシートを
 k("receipt_thumbnail_desc", "Receipt photo", "영수증 사진", "レシート写真", "收據照片", "Foto del recibo", "Foto do recibo", "Belegfoto", "Photo du reçu", "Foto struk", "Ảnh hóa đơn")
 k("receipt_remove_desc", "Remove receipt", "영수증 삭제", "レシートを削除", "刪除收據", "Quitar recibo", "Remover recibo", "Beleg entfernen", "Retirer le reçu", "Hapus struk", "Xóa hóa đơn")
 
+k("section_share_more", "Share & more", "앱 공유 · 더 보기", "共有・その他", "分享・更多", "Compartir y más", "Compartilhar e mais", "Teilen & mehr", "Partager et plus", "Bagikan & lainnya", "Chia sẻ & thêm")
+k("btn_share_app", "Share app", "앱 공유하기", "アプリを共有", "分享 App", "Compartir app", "Compartilhar app", "App teilen", "Partager l’app", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+k("btn_dev_apps", "See developer\\'s other apps", "개발자의 다른 앱 보기", "開発者のほかのアプリを見る", "查看開發者的其他 App", "Ver otras apps del desarrollador", "Ver outros apps do desenvolvedor", "Andere Apps des Entwicklers ansehen", "Voir les autres apps du développeur", "Lihat aplikasi lain dari pengembang", "Xem ứng dụng khác của nhà phát triển")
+k("share_app_tagline", "A 3-second budget book — calendar, budget and stats", "3초 만에 적는 가계부 — 달력·예산·통계", "3秒で記録できる家計簿 — カレンダー・予算・統計", "3 秒記一筆的記帳本 — 行事曆・預算・統計", "Un libro de gastos en 3 segundos: calendario, presupuesto y estadísticas", "Um caderno de gastos em 3 segundos: calendário, orçamento e estatísticas", "Ein Haushaltsbuch in 3 Sekunden: Kalender, Budget und Statistik", "Un carnet de budget en 3 secondes : calendrier, budget et statistiques", "Buku anggaran 3 detik: kalender, anggaran, dan statistik", "Sổ chi tiêu ghi trong 3 giây: lịch, ngân sách và thống kê")
+k("share_app_message", *(["%1$s\\n%2$s\\n%3$s"] * 10))
+k("share_app_chooser_title", "Share app", "앱 공유하기", "アプリを共有", "分享 App", "Compartir app", "Compartilhar app", "App teilen", "Partager l’app", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+k("toast_share_app_failed", "No app available to share", "공유할 앱을 찾을 수 없어요", "共有できるアプリが見つかりませんでした", "找不到可分享的 App", "No hay ninguna app disponible para compartir", "Nenhum app disponível para compartilhar", "Keine App zum Teilen gefunden", "Aucune app disponible pour partager", "Tidak ada aplikasi untuk membagikan", "Không có ứng dụng nào để chia sẻ")
+k("toast_cant_open_browser", "Couldn’t open the browser", "브라우저를 열 수 없어요", "ブラウザを開けませんでした", "無法開啟瀏覽器", "No se pudo abrir el navegador", "Não foi possível abrir o navegador", "Browser konnte nicht geöffnet werden", "Impossible d’ouvrir le navigateur", "Tidak bisa membuka browser", "Không thể mở trình duyệt")
+k("settings_category_min_one", "Keep at least one category", "카테고리는 최소 1개 남아야 해요", "カテゴリは最低1つ残す必要があります", "至少需保留一個分類", "Debe quedar al menos una categoría", "Mantenha pelo menos uma categoria", "Mindestens eine Kategorie muss bleiben", "Gardez au moins une catégorie", "Sisakan minimal satu kategori", "Cần giữ lại ít nhất một danh mục")
+k("settings_category_delete_note", "Entries in a deleted category move to a remaining category.", "삭제한 카테고리의 기존 내역은 남은 카테고리로 옮겨져요.", "削除したカテゴリの記録は、残っているカテゴリに移動します。", "刪除分類後，既有紀錄會移到其他保留的分類。", "Los registros de una categoría eliminada pasan a otra categoría.", "Os registros de uma categoria excluída vão para outra categoria.", "Einträge einer gelöschten Kategorie werden in eine andere Kategorie verschoben.", "Les entrées d’une catégorie supprimée sont déplacées vers une autre catégorie.", "Catatan dari kategori yang dihapus dipindahkan ke kategori lain.", "Ghi chép của danh mục đã xóa được chuyển sang danh mục khác.")
+
 # 번역하지 않는 값 (기본 values 에만 기록)
 RAW = {
     "admob_banner_unit_id": ADMOB_BANNER_UNIT_ID,
     "privacy_policy_url": PRIVACY_URL,
     "contact_url": CONTACT_URL,
+    "play_store_url": PLAY_STORE_URL,
+    "dev_page_url": DEV_PAGE_URL,
 }
 RAW_KEYS = set(RAW.keys())
 
